@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Kamar extends Model
+{
+    /** @use HasFactory<\Database\Factories\KamarFactory> */
+    use HasFactory;
+    protected $table = 'kamar';
+
+    public function admin(): BelongsTo {
+        return $this->belongsTo(Admin::class, 'id_admin');
+    }
+
+    public function fasilitas(){
+        return $this->belongsToMany(Fasilitas::class, 'kelola_kamar', 'id_kamar', 'id_fasilitas')
+                    ->withPivot('id_admin')
+                    ->withTimestamps();
+    }
+}
