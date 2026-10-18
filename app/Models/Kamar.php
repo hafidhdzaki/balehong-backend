@@ -11,6 +11,7 @@ class Kamar extends Model
     /** @use HasFactory<\Database\Factories\KamarFactory> */
     use HasFactory;
     protected $table = 'kamar';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

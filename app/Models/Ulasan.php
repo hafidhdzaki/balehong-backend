@@ -13,6 +13,7 @@ class Ulasan extends Model
     use HasFactory;
     use SoftDeletes;
     protected $table = 'ulasan';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

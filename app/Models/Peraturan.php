@@ -11,6 +11,7 @@ class Peraturan extends Model
     /** @use HasFactory<\Database\Factories\PeraturanFactory> */
     use HasFactory;
     protected $table = 'peraturan';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

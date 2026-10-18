@@ -11,6 +11,7 @@ class FAQ extends Model
     /** @use HasFactory<\Database\Factories\FAQFactory> */
     use HasFactory;
     protected $table = 'faq';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

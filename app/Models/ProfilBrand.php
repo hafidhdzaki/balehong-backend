@@ -11,6 +11,7 @@ class ProfilBrand extends Model
     /** @use HasFactory<\Database\Factories\ProfilBrandFactory> */
     use HasFactory;
     protected $table = 'profil_brand';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

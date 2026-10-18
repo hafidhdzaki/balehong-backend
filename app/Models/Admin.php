@@ -12,6 +12,7 @@ class Admin extends Authenticatable
     /** @use HasFactory<\Database\Factories\AdminFactory> */
     use HasFactory, HasApiTokens;
     protected $table = 'admin';
+    protected $guarded = [];
 
     public function faq(): HasMany{
         return $this->hasMany(FAQ::class, 'id_admin');

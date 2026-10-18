@@ -11,6 +11,7 @@ class Galeri extends Model
     /** @use HasFactory<\Database\Factories\GaleriFactory> */
     use HasFactory;
     protected $table = 'galeri';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');

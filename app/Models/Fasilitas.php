@@ -11,6 +11,7 @@ class Fasilitas extends Model
     /** @use HasFactory<\Database\Factories\FasilitasFactory> */
     use HasFactory;
     protected $table = 'fasilitas';
+    protected $guarded = [];
 
     public function admin(): BelongsTo {
         return $this->belongsTo(Admin::class, 'id_admin');
