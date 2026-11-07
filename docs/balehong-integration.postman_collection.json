@@ -1,0 +1,5521 @@
+{
+  "info": {
+    "_postman_id": "d7a2db06-9e4d-4f0f-b2fe-2c57eaecaae3",
+    "name": "balehong-integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58053532",
+    "_collection_link": "https://go.postman.co/collection/58053532-d7a2db06-9e4d-4f0f-b2fe-2c57eaecaae3?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01. Auth",
+      "item": [
+        {
+          "name": "01. Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin_balehong\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Login Sukses",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"admin_balehong\",\n  \"password\": \"password123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost/api/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 15:56:27 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "5"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login Berhasil!\",\n  \"admin\": {\n    \"id\": 1,\n    \"username\": \"admin_balehong\",\n    \"email\": \"admin@balehong.com\",\n    \"password\": \"$2y$12$lGfky1xipF7Q9/6r3ow8duA2yYcp7QkjEmv7SWV3Vos9vE27Ot0dq\",\n    \"created_at\": \"2026-11-05T15:40:01.000000Z\",\n    \"updated_at\": \"2026-11-05T15:40:01.000000Z\"\n  },\n  \"token\": \"2|QmQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1\"\n}"
+            },
+            {
+              "name": "401 Unauthorized - Invalid Credentials",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"admin_balehong\",\n  \"password\": \"password12\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost/api/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:16:57 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "5"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "4"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Username atau password salah.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Cek User Login (Me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1daq}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/admin/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Profile Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer QmQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost/api/admin/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:00:03 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"user\": {\n    \"id\": 1,\n    \"username\": \"admin_balehong\",\n    \"email\": \"admin@balehong.com\",\n    \"password\": \"$2y$12$lGfky1xipF7Q9/6r3ow8duA2yYcp7QkjEmv7SWV3Vos9vE27Ot0dq\",\n    \"created_at\": \"2026-11-05T15:40:01.000000Z\",\n    \"updated_at\": \"2026-11-05T15:40:01.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Unauthenticated",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer mQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost/api/admin/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:00:26 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Ganti Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1daq}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password_lama\": \"password123\",\n  \"password_baru\": \"newpassword123\",\n  \"password_baru_confirmation\": \"newpassword123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/api/admin/ganti-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "ganti-password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Password Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer QmQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password_lama\": \"password123\",\n  \"password_baru\": \"newpassword123\",\n  \"password_baru_confirmation\": \"newpassword123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost/api/admin/ganti-password",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "ganti-password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:29:36 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Password berhasil diubah\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Password Lama Salah",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{bearer_token_1daq}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password_lama\": \"password12\",\n  \"password_baru\": \"newpassword123\",\n  \"password_baru_confirmation\": \"newpassword123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost/api/admin/ganti-password",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "ganti-password"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:31:21 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Password lama salah\"\n}"
+            },
+            {
+              "name": "422 Unprocessable - Password Confirmation Mismatch",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer QmQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password_lama\": \"password123\",\n  \"password_baru\": \"newpassword123\",\n  \"password_baru_confirmation\": \"newpassword123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost/api/admin/ganti-password",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "ganti-password"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:25:44 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The password baru field confirmation does not match.\",\n  \"errors\": {\n    \"password_baru\": [\n      \"The password baru field confirmation does not match.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Logout Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token_1daq}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/admin/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "logout"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Logout Sukses",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer QmQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost/api/admin/logout",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:35:54 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Logout Berhasil!\"\n}"
+            },
+            {
+              "name": "401 Unauthorized - Unauthenticated",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer mQkqHJLcEe7ZCLufUuffsfDyCqxLbHH2hSr1kc3fcfb71c1"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost/api/admin/logout",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 05 Nov 2026 16:38:44 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05. Get User Default (Sanctum)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - User Data",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/user",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "user"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 05:45:37 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"username\": \"admin_balehong\",\n  \"email\": \"admin@balehong.com\",\n  \"password\": \"$2y$12$.qKxnUWcmJa54SdqkMA4q.p7Tb24aMmkyvwdrLN9NvoPCBKQRjitm\",\n  \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n  \"updated_at\": \"2026-11-06T01:37:01.000000Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Profil Brand & Section",
+      "item": [
+        {
+          "name": "01. Get Profil Brand (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profil-brand",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profil-brand"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Profil Brand Data",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/profil-brand",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "profil-brand"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:28:26 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": null,\n    \"nama_brand\": \"Bale Hong Homestay\",\n    \"no_telp\": \"0822893633191\",\n    \"alamat\": \"Bantul\",\n    \"instagram\": \"instagram.com/balehong\",\n    \"tiktok\": \"tiktok.com/balehong\",\n    \"video_1\": null,\n    \"video_2\": null,\n    \"video_3\": null,\n    \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n    \"misi\": \"menyediakan kamar dengan fasilitas yang lengkap\",\n    \"created_at\": \"2026-11-05T15:40:01.000000Z\",\n    \"updated_at\": \"2026-11-05T15:40:01.000000Z\",\n    \"hero_title\": null,\n    \"hero_description\": null,\n    \"cerita_title\": null,\n    \"cerita_description\": null,\n    \"maps_url\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Update Profil Brand & Section (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_brand\": \"Bale Hong\",\n  \"no_telp\": \"0822893633191\",\n  \"alamat\": \"Jl. Tegalsari Raya No.86, Sorowajan, Banguntapan, Bantul, DIY\",\n  \"instagram\": \"https://instagram.com/balehong.stay\",\n  \"tiktok\": \"https://tiktok.com/@balehong.stay\",\n  \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n  \"misi\": \"Menyediakan kamar dengan fasilitas yang lengkap\",\n  \"hero_title\": \"Sentuhan Jawa, Kenyamanan Modern\",\n  \"hero_description\": \"Nikmati suasana penginapan yang tenang dengan sentuhan arsitektur khas dan fasilitas lengkap di Jogja.\",\n  \"cerita_title\": \"Tentang Bale Hong\",\n  \"cerita_description\": \"Bale Hong hadir memberikan pengalaman menginap yang hangat...\",\n  \"maps_url\": \"https://maps.google.com/?q=-7.795,110.369\",\n  \"video_1\": \"https://instagram.com/reel/video1\",\n  \"video_2\": \"https://instagram.com/reel/video2\",\n  \"video_3\": \"https://instagram.com/reel/video3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/profil-brand/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "profil-brand",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Profil Brand Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_brand\": \"Bale Hong Stay & Kost Eksklusif\",\n  \"no_telp\": \"0822893633191\",\n  \"alamat\": \"Jl. Tegalsari Raya No.86, Sorowajan, Banguntapan, Bantul, DIY\",\n  \"instagram\": \"https://instagram.com/balehong.stay\",\n  \"tiktok\": \"https://tiktok.com/@balehong.stay\",\n  \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n  \"misi\": \"Menyediakan kamar dengan fasilitas yang lengkap\",\n  \"hero_title\": \"Sentuhan Jawa, Kenyamanan Modern\",\n  \"hero_description\": \"Nikmati suasana penginapan yang tenang dengan sentuhan arsitektur khas dan fasilitas lengkap di Jogja.\",\n  \"cerita_title\": \"Tentang Bale Hong\",\n  \"cerita_description\": \"Bale Hong hadir memberikan pengalaman menginap yang hangat...\",\n  \"maps_url\": \"https://maps.google.com/?q=-7.795,110.369\",\n  \"video_1\": \"https://instagram.com/reel/video1\",\n  \"video_2\": \"https://instagram.com/reel/video2\",\n  \"video_3\": \"https://instagram.com/reel/video3\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/profil-brand/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "profil-brand",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:36:30 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Profil brand berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_brand\": \"Bale Hong Stay & Kost Eksklusif\",\n    \"no_telp\": \"0822893633191\",\n    \"alamat\": \"Jl. Tegalsari Raya No.86, Sorowajan, Banguntapan, Bantul, DIY\",\n    \"instagram\": \"https://instagram.com/balehong.stay\",\n    \"tiktok\": \"https://tiktok.com/@balehong.stay\",\n    \"video_1\": \"https://instagram.com/reel/video1\",\n    \"video_2\": \"https://instagram.com/reel/video2\",\n    \"video_3\": \"https://instagram.com/reel/video3\",\n    \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n    \"misi\": \"Menyediakan kamar dengan fasilitas yang lengkap\",\n    \"created_at\": \"2026-11-05T15:40:01.000000Z\",\n    \"updated_at\": \"2026-11-06T00:36:30.000000Z\",\n    \"hero_title\": \"Sentuhan Jawa, Kenyamanan Modern\",\n    \"hero_description\": \"Nikmati suasana penginapan yang tenang dengan sentuhan arsitektur khas dan fasilitas lengkap di Jogja.\",\n    \"cerita_title\": \"Tentang Bale Hong\",\n    \"cerita_description\": \"Bale Hong hadir memberikan pengalaman menginap yang hangat...\",\n    \"maps_url\": \"https://maps.google.com/?q=-7.795,110.369\"\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Unauthenticated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_brand\": \"Bale Hong Stay & Kost Eksklusif\",\n  \"no_telp\": \"0822893633191\",\n  \"alamat\": \"Jl. Tegalsari Raya No.86, Sorowajan, Banguntapan, Bantul, DIY\",\n  \"instagram\": \"https://instagram.com/balehong.stay\",\n  \"tiktok\": \"https://tiktok.com/@balehong.stay\",\n  \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n  \"misi\": \"Menyediakan kamar dengan fasilitas yang lengkap\",\n  \"hero_title\": \"Sentuhan Jawa, Kenyamanan Modern\",\n  \"hero_description\": \"Nikmati suasana penginapan yang tenang dengan sentuhan arsitektur khas dan fasilitas lengkap di Jogja.\",\n  \"cerita_title\": \"Tentang Bale Hong\",\n  \"cerita_description\": \"Bale Hong hadir memberikan pengalaman menginap yang hangat...\",\n  \"maps_url\": \"https://maps.google.com/?q=-7.795,110.369\",\n  \"video_1\": \"https://instagram.com/reel/video1\",\n  \"video_2\": \"https://instagram.com/reel/video2\",\n  \"video_3\": \"https://instagram.com/reel/video3\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/profil-brand/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "profil-brand",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:34:30 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            },
+            {
+              "name": "422 Unprocessable - Required Field Missing",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_brand\": \"\",\n  \"no_telp\": \"0822893633191\",\n  \"alamat\": \"Jl. Tegalsari Raya No.86, Sorowajan, Banguntapan, Bantul, DIY\",\n  \"instagram\": \"https://instagram.com/balehong.stay\",\n  \"tiktok\": \"https://tiktok.com/@balehong.stay\",\n  \"visi\": \"Menyediakan penginapan yang aman dan nyaman bagi wisatawan\",\n  \"misi\": \"Menyediakan kamar dengan fasilitas yang lengkap\",\n  \"hero_title\": \"Sentuhan Jawa, Kenyamanan Modern\",\n  \"hero_description\": \"Nikmati suasana penginapan yang tenang dengan sentuhan arsitektur khas dan fasilitas lengkap di Jogja.\",\n  \"cerita_title\": \"Tentang Bale Hong\",\n  \"cerita_description\": \"Bale Hong hadir memberikan pengalaman menginap yang hangat...\",\n  \"maps_url\": \"https://maps.google.com/?q=-7.795,110.369\",\n  \"video_1\": \"https://instagram.com/reel/video1\",\n  \"video_2\": \"https://instagram.com/reel/video2\",\n  \"video_3\": \"https://instagram.com/reel/video3\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/profil-brand/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "profil-brand",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:39:13 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The nama brand field is required.\",\n  \"errors\": {\n    \"nama_brand\": [\n      \"The nama brand field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Kamar (Rooms)",
+      "item": [
+        {
+          "name": "01. Get Semua Kamar (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kamar"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Kamar",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/kamar",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "kamar"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:45:58 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"id_admin\": null,\n      \"nama_kamar\": \"Kamar Arjuna 213\",\n      \"deskripsi\": \"Kamar Deluxe yang di lengkapi dengan berbagai furniture lengkap serta kamar mandi dalam\",\n      \"luas\": \"2x3\",\n      \"kapasitas\": 2,\n      \"gambar\": \"Arjuna213.jpg\",\n      \"harga_harian\": \"75000.00\",\n      \"harga_mingguan\": \"245000.00\",\n      \"harga_bulanan\": \"2100000.00\",\n      \"created_at\": \"2026-11-05T15:40:01.000000Z\",\n      \"updated_at\": \"2026-11-05T15:40:01.000000Z\",\n      \"jenis_kasur\": null,\n      \"status\": \"available\",\n      \"slug\": null,\n      \"link_booking\": null,\n      \"fasilitas\": []\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Get Detail Kamar by Slug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kamar/slug/kamar-arjuna-213",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kamar",
+                "slug",
+                "kamar-arjuna-213"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail Kamar",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/kamar/slug/kamar-arjuna-213",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "kamar",
+                    "slug",
+                    "kamar-arjuna-213"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 01:37:11 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": null,\n    \"nama_kamar\": \"Kamar Arjuna 213\",\n    \"deskripsi\": \"Kamar Deluxe yang di lengkapi dengan berbagai furniture lengkap serta kamar mandi dalam\",\n    \"luas\": \"2x3\",\n    \"kapasitas\": 2,\n    \"gambar\": \"Arjuna213.jpg\",\n    \"harga_harian\": \"75000.00\",\n    \"harga_mingguan\": \"245000.00\",\n    \"harga_bulanan\": \"2100000.00\",\n    \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n    \"updated_at\": \"2026-11-06T01:37:01.000000Z\",\n    \"jenis_kasur\": \"Single Bed\",\n    \"status\": \"available\",\n    \"slug\": \"kamar-arjuna-213\",\n    \"link_booking\": \"https://wa.me/62822893633191\",\n    \"fasilitas\": []\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Kamar Tidak Ada",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/kamar/slug/kamar-arjuna-213",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "kamar",
+                    "slug",
+                    "kamar-arjuna-213"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 00:48:26 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Kamar tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Tambah Kamar Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nama_kamar",
+                  "value": "Kamar Deluxe 02",
+                  "type": "text"
+                },
+                {
+                  "key": "deskripsi",
+                  "value": "Kamar luas dilengkapi kamar mandi dalam",
+                  "type": "text"
+                },
+                {
+                  "key": "luas",
+                  "value": "3x4",
+                  "type": "text"
+                },
+                {
+                  "key": "kapasitas",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_harian",
+                  "value": "100000",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_mingguan",
+                  "value": "600000",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_bulanan",
+                  "value": "2000000",
+                  "type": "text"
+                },
+                {
+                  "key": "jenis_kasur",
+                  "value": "King Size",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text"
+                },
+                {
+                  "key": "link_booking",
+                  "value": "https://wa.me/62822893633191",
+                  "type": "text"
+                },
+                {
+                  "key": "gambar",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                  ]
+                },
+                {
+                  "key": "fasilitas_ids[]",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/kamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "kamar"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Kamar Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "nama_kamar",
+                      "value": "Kamar Deluxe 02",
+                      "type": "text"
+                    },
+                    {
+                      "key": "deskripsi",
+                      "value": "Kamar luas dilengkapi kamar mandi dalam",
+                      "type": "text"
+                    },
+                    {
+                      "key": "luas",
+                      "value": "3x4",
+                      "type": "text"
+                    },
+                    {
+                      "key": "kapasitas",
+                      "value": "2",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_harian",
+                      "value": "100000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_mingguan",
+                      "value": "600000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_bulanan",
+                      "value": "2000000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "jenis_kasur",
+                      "value": "King Size",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "available",
+                      "type": "text"
+                    },
+                    {
+                      "key": "link_booking",
+                      "value": "https://wa.me/62822893633191",
+                      "type": "text"
+                    },
+                    {
+                      "key": "gambar",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                      ]
+                    },
+                    {
+                      "key": "fasilitas_ids[]",
+                      "value": "1",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 02:00:16 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Kamar berhasil ditambahkan\",\n  \"data\": {\n    \"nama_kamar\": \"Kamar Deluxe 02\",\n    \"deskripsi\": \"Kamar luas dilengkapi kamar mandi dalam\",\n    \"jenis_kasur\": \"King Size\",\n    \"status\": \"available\",\n    \"luas\": \"3x4\",\n    \"kapasitas\": \"2\",\n    \"harga_harian\": \"100000\",\n    \"harga_mingguan\": \"600000\",\n    \"harga_bulanan\": \"2000000\",\n    \"gambar\": \"kamar/cYQwRKv6wvKyB6kMz5EkwHW0bepL8jyWrNs1bMQO.jpg\",\n    \"link_booking\": \"https://wa.me/62822893633191\",\n    \"id_admin\": 1,\n    \"slug\": \"kamar-deluxe-02\",\n    \"updated_at\": \"2026-11-06T02:00:16.000000Z\",\n    \"created_at\": \"2026-11-06T02:00:16.000000Z\",\n    \"id\": 2,\n    \"fasilitas\": [\n      {\n        \"id\": 1,\n        \"id_admin\": null,\n        \"nama_fasilitas\": \"kasur\",\n        \"slug\": null,\n        \"kategori\": \"Umum\",\n        \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n        \"updated_at\": \"2026-11-06T01:37:01.000000Z\",\n        \"pivot\": {\n          \"id_kamar\": 2,\n          \"id_fasilitas\": 1,\n          \"id_admin\": 1,\n          \"created_at\": \"2026-11-06T02:00:16.000000Z\",\n          \"updated_at\": \"2026-11-06T02:00:16.000000Z\"\n        }\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Validasi Kamar Gagal",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "nama_kamar",
+                      "value": "Kamar Deluxe 02",
+                      "type": "text"
+                    },
+                    {
+                      "key": "deskripsi",
+                      "value": "Kamar luas dilengkapi kamar mandi dalam",
+                      "type": "text"
+                    },
+                    {
+                      "key": "luas",
+                      "value": "3x4",
+                      "type": "text"
+                    },
+                    {
+                      "key": "kapasitas",
+                      "value": "2",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_harian",
+                      "value": "100000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_mingguan",
+                      "value": "600000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "harga_bulanan",
+                      "value": "2000000",
+                      "type": "text"
+                    },
+                    {
+                      "key": "jenis_kasur",
+                      "value": "King Size",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "available",
+                      "type": "text"
+                    },
+                    {
+                      "key": "link_booking",
+                      "value": "https://wa.me/62822893633191",
+                      "type": "text"
+                    },
+                    {
+                      "key": "gambar",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                      ]
+                    },
+                    {
+                      "key": "fasilitas_ids[]",
+                      "value": "1",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 01:53:34 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The selected status is invalid. (and 6 more errors)\",\n  \"errors\": {\n    \"status\": [\n      \"The selected status is invalid.\"\n    ],\n    \"luas\": [\n      \"The luas field is required.\"\n    ],\n    \"kapasitas\": [\n      \"The kapasitas field is required.\"\n    ],\n    \"harga_harian\": [\n      \"The harga harian field is required.\"\n    ],\n    \"harga_mingguan\": [\n      \"The harga mingguan field is required.\"\n    ],\n    \"harga_bulanan\": [\n      \"The harga bulanan field is required.\"\n    ],\n    \"fasilitas_ids.1\": [\n      \"The selected fasilitas_ids.1 is invalid.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Update Data Kamar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_kamar\": \"Kamar Arjuna 213 (Updated)\",\n  \"deskripsi\": \"Kamar Deluxe yang dilengkapi dengan berbagai furniture lengkap, AC, dan kamar mandi dalam.\",\n  \"luas\": \"3x4\",\n  \"kapasitas\": 2,\n  \"harga_harian\": 85000,\n  \"harga_mingguan\": 260000,\n  \"harga_bulanan\": 2200000,\n  \"status\": \"available\",\n  \"link_booking\": \"https://wa.me/62822893633191\",\n  \"fasilitas_ids\": [1]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/kamar/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "kamar",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Kamar Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_kamar\": \"Kamar Arjuna 213 (Updated)\",\n  \"deskripsi\": \"Kamar Deluxe yang dilengkapi dengan berbagai furniture lengkap, AC, dan kamar mandi dalam.\",\n  \"luas\": \"3x4\",\n  \"kapasitas\": 2,\n  \"harga_harian\": 85000,\n  \"harga_mingguan\": 260000,\n  \"harga_bulanan\": 2200000,\n  \"status\": \"available\",\n  \"link_booking\": \"https://wa.me/62822893633191\",\n  \"fasilitas_ids\": [1]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 02:13:39 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Data berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_kamar\": \"Kamar Arjuna 213 (Updated)\",\n    \"deskripsi\": \"Kamar Deluxe yang dilengkapi dengan berbagai furniture lengkap, AC, dan kamar mandi dalam.\",\n    \"luas\": \"3x4\",\n    \"kapasitas\": 2,\n    \"gambar\": \"Arjuna213.jpg\",\n    \"harga_harian\": 85000,\n    \"harga_mingguan\": 260000,\n    \"harga_bulanan\": 2200000,\n    \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n    \"updated_at\": \"2026-11-06T02:13:39.000000Z\",\n    \"jenis_kasur\": \"Single Bed\",\n    \"status\": \"available\",\n    \"slug\": \"kamar-arjuna-213-updated\",\n    \"link_booking\": \"https://wa.me/62822893633191\"\n  }\n}"
+            },
+            {
+              "name": "404 Not Found - Kamar Tidak Ditemukan",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_kamar\": \"Kamar Arjuna 213 (Updated)\",\n  \"deskripsi\": \"Kamar Deluxe yang dilengkapi dengan berbagai furniture lengkap, AC, dan kamar mandi dalam.\",\n  \"luas\": \"3x4\",\n  \"kapasitas\": 2,\n  \"harga_harian\": 85000,\n  \"harga_mingguan\": 260000,\n  \"harga_bulanan\": 2200000,\n  \"status\": \"available\",\n  \"link_booking\": \"https://wa.me/62822893633191\",\n  \"fasilitas_ids\": [1]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 02:14:56 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Kamar tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05. Hapus Kamar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/kamar/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "kamar",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Kamar Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 02:17:44 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Kamar berhasil dihapus\"\n}"
+            },
+            {
+              "name": "404 Not Found - Kamar Tidak Ditemukan",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/kamar/999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "kamar",
+                    "999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 02:18:35 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Kamar tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "06. Get Detail Kamar by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kamar/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kamar",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail Kamar by ID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/kamar/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "kamar",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 05:46:42 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_kamar\": \"Kamar Arjuna 213 (Updated)\",\n    \"deskripsi\": \"Kamar Deluxe yang dilengkapi dengan berbagai furniture lengkap, AC, dan kamar mandi dalam.\",\n    \"luas\": \"3x4\",\n    \"kapasitas\": 2,\n    \"gambar\": \"Arjuna213.jpg\",\n    \"harga_harian\": \"85000.00\",\n    \"harga_mingguan\": \"260000.00\",\n    \"harga_bulanan\": \"2200000.00\",\n    \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n    \"updated_at\": \"2026-11-06T02:13:39.000000Z\",\n    \"jenis_kasur\": \"Single Bed\",\n    \"status\": \"available\",\n    \"slug\": \"kamar-arjuna-213-updated\",\n    \"link_booking\": \"https://wa.me/62822893633191\",\n    \"fasilitas\": []\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Galeri",
+      "item": [
+        {
+          "name": "01. Get Galeri (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/galeri",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "galeri"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Galeri",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/galeri",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "galeri"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:19:12 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Upload Foto Galeri (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "judul",
+                  "value": "Suasana Halaman Depan",
+                  "type": "text"
+                },
+                {
+                  "key": "kategori",
+                  "value": "Eksterior",
+                  "type": "text"
+                },
+                {
+                  "key": "foto",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/galeri",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "galeri"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Foto Uploaded",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "judul",
+                      "value": "Suasana Halaman Depan",
+                      "type": "text"
+                    },
+                    {
+                      "key": "kategori",
+                      "value": "Eksterior",
+                      "type": "text"
+                    },
+                    {
+                      "key": "foto",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/galeri",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "galeri"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:25:11 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Foto galeri berhasil ditambahkan\",\n  \"data\": {\n    \"foto\": \"galeri/u6tstkESo9t4uY4LxnyxNLuTeVXxwomtATPD7Be0.jpg\",\n    \"kategori\": \"Eksterior\",\n    \"width\": 3230,\n    \"height\": 2489,\n    \"id_admin\": 1,\n    \"updated_at\": \"2026-11-06T06:25:11.000000Z\",\n    \"created_at\": \"2026-11-06T06:25:11.000000Z\",\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - File Foto Wajib",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "judul",
+                      "value": "Suasana Halaman Depan",
+                      "type": "text"
+                    },
+                    {
+                      "key": "kategori",
+                      "value": "Eksterior",
+                      "type": "text"
+                    },
+                    {
+                      "key": "foto",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1d983b-a574-4260-b6b9-58773b318780"
+                      ],
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/galeri",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "galeri"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:26:18 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The foto field is required.\",\n  \"errors\": {\n    \"foto\": [\n      \"The foto field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Hapus Foto Galeri",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/galeri/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "galeri",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Foto Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/galeri/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "galeri",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:29:27 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Foto galeri berhasil dihapus\"\n}"
+            },
+            {
+              "name": "404 Not Found - Foto Tidak Ditemukan",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/galeri/99",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "galeri",
+                    "99"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:30:05 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"Foto galeri tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Get Detail Foto Galeri (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/galeri/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "galeri",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail Foto Galeri",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/galeri/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "galeri",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 11:09:32 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 2,\n    \"id_admin\": 1,\n    \"foto\": \"galeri/KJleEvfsASHv2pZJ3vuqzs6r4YQZWU41OpzJYgPa.jpg\",\n    \"kategori\": \"Eksterior\",\n    \"created_at\": \"2026-11-07T05:48:28.000000Z\",\n    \"updated_at\": \"2026-11-07T05:48:28.000000Z\",\n    \"width\": 3230,\n    \"height\": 2489\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Review (Ulasan)",
+      "item": [
+        {
+          "name": "01. Get Ulasan Published (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ulasan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ulasan"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Ulasan Published",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/ulasan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "ulasan"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:34:15 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Kirim Ulasan Visitor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_pengunjung\": \"Rian Putra\",\n  \"rating\": 5,\n  \"teks\": \"Kamarnya sangat bersih, lingkungan tenang, dan akses dekat dengan UGM.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/ulasan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ulasan"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Ulasan Sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_pengunjung\": \"Rian Putra\",\n  \"rating\": 5,\n  \"teks\": \"Kamarnya sangat bersih, lingkungan tenang, dan akses dekat dengan UGM.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/ulasan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "ulasan"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:40:11 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Ulasan berhasil dikirim\",\n  \"data\": {\n    \"nama_pengunjung\": \"Rian Putra\",\n    \"rating\": 5,\n    \"teks\": \"Kamarnya sangat bersih, lingkungan tenang, dan akses dekat dengan UGM.\",\n    \"status\": \"publish\",\n    \"updated_at\": \"2026-11-06T06:40:11.000000Z\",\n    \"created_at\": \"2026-11-06T06:40:11.000000Z\",\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Invalid Rating or Empty Comment",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/ulasan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "ulasan"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:37:35 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The rating field is required. (and 1 more error)\",\n  \"errors\": {\n    \"rating\": [\n      \"The rating field is required.\"\n    ],\n    \"teks\": [\n      \"The teks field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Get Semua Ulasan (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/ulasan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "ulasan"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Ulasan Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/ulasan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "ulasan"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:42:58 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"id_admin\": null,\n      \"nama_pengunjung\": \"Rian Putra\",\n      \"rating\": 5,\n      \"teks\": \"Kamarnya sangat bersih, lingkungan tenang, dan akses dekat dengan UGM.\",\n      \"status\": \"publish\",\n      \"deleted_at\": null,\n      \"created_at\": \"2026-11-06T06:40:11.000000Z\",\n      \"updated_at\": \"2026-11-06T06:40:11.000000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Update Status Ulasan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"publish\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/ulasan/1/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "ulasan",
+                "1",
+                "status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Status Ulasan Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"publish\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/ulasan/1/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "ulasan",
+                    "1",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:47:42 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Status ulasan berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_pengunjung\": \"Rian Putra\",\n    \"rating\": 5,\n    \"teks\": \"Kamarnya sangat bersih, lingkungan tenang, dan akses dekat dengan UGM.\",\n    \"status\": \"publish\",\n    \"deleted_at\": null,\n    \"created_at\": \"2026-11-06T06:40:11.000000Z\",\n    \"updated_at\": \"2026-11-06T06:47:42.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "05. Hapus Ulasan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/ulasan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "ulasan",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Ulasan Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/ulasan/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "ulasan",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 06:50:03 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Ulasan berhasil dihapus\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. FAQ & Peraturan",
+      "item": [
+        {
+          "name": "01. Get FAQ (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/faq",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faq"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List FAQ",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/faq",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "faq"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:16:36 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Tambah FAQ Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pertanyaan\": \"Apakah ada jam malam?\",\n  \"jawaban\": \"Tidak ada jam malam, tetapi pagar akses utama dikunci otomatis pukul 23.00 WIB demi keamanan penghuni.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/faq",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "faq"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - FAQ Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"pertanyaan\": \"Apakah ada jam malam di Bale Hong?\",\n  \"jawaban\": \"Tidak ada jam malam, tetapi pagar akses utama dikunci otomatis pukul 23.00 WIB demi keamanan penghuni.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/faq",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "faq"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:19:05 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"FAQ ditambahkan\",\n  \"data\": {\n    \"pertanyaan\": \"Apakah ada jam malam di Bale Hong?\",\n    \"jawaban\": \"Tidak ada jam malam, tetapi pagar akses utama dikunci otomatis pukul 23.00 WIB demi keamanan penghuni.\",\n    \"id_admin\": 1,\n    \"updated_at\": \"2026-11-06T11:19:05.000000Z\",\n    \"created_at\": \"2026-11-06T11:19:05.000000Z\",\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Pertanyaan Required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"pertanyaan\": \"\",\n  \"jawaban\": \"Tidak ada jam malam, tetapi pagar akses utama dikunci otomatis pukul 23.00 WIB demi keamanan penghuni.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/faq",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "faq"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:19:58 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The pertanyaan field is required.\",\n  \"errors\": {\n    \"pertanyaan\": [\n      \"The pertanyaan field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Update FAQ",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pertanyaan\": \"Apakah ada jam malam di Bale Hong?\",\n  \"jawaban\": \"Akses masuk 24 jam menggunakan smart lock / kunci akses elektrik.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/faq/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "faq",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - FAQ Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"pertanyaan\": \"Apakah ada jam malam di Bale Hong?\",\n  \"jawaban\": \"Akses masuk 24 jam menggunakan smart lock / kunci akses elektrik.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/faq/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "faq",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:21:56 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"FAQ diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"pertanyaan\": \"Apakah ada jam malam di Bale Hong?\",\n    \"jawaban\": \"Akses masuk 24 jam menggunakan smart lock / kunci akses elektrik.\",\n    \"created_at\": \"2026-11-06T11:19:05.000000Z\",\n    \"updated_at\": \"2026-11-06T11:21:56.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Hapus FAQ",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/faq/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "faq",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - FAQ Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/faq/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "faq",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:23:32 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"FAQ dihapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05. Get Peraturan (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/peraturan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "peraturan"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Peraturan",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/peraturan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "peraturan"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:24:43 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "06. Tambah Peraturan Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deskripsi\": \"Dilarang merokok\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/peraturan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "peraturan"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Peraturan Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"deskripsi\": \"Tamu menginap wajib melapor kepada pengelola maksimal 1x24 jam dan dikenakan biaya tambahan.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/peraturan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "peraturan"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:27:38 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Peraturan berhasil ditambahkan\",\n  \"data\": {\n    \"deskripsi\": \"Tamu menginap wajib melapor kepada pengelola maksimal 1x24 jam dan dikenakan biaya tambahan.\",\n    \"id_admin\": 1,\n    \"updated_at\": \"2026-11-06T11:27:38.000000Z\",\n    \"created_at\": \"2026-11-06T11:27:38.000000Z\",\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Deskripsi Peraturan Required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"deskripsi\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/peraturan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "peraturan"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:28:16 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The deskripsi field is required.\",\n  \"errors\": {\n    \"deskripsi\": [\n      \"The deskripsi field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "07. Update Peraturan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deskripsi\": \"Merokok hanya diperbolehkan di area luar/balon yang telah disediakan.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/peraturan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "peraturan",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Peraturan Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"deskripsi\": \"Merokok hanya diperbolehkan di area luar/balon yang telah disediakan.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/peraturan/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "peraturan",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:30:25 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Peraturan berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"deskripsi\": \"Merokok hanya diperbolehkan di area luar/balon yang telah disediakan.\",\n    \"created_at\": \"2026-11-06T11:27:38.000000Z\",\n    \"updated_at\": \"2026-11-06T11:30:25.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "08. Hapus Peraturan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/peraturan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "peraturan",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Peraturan Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/peraturan/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "peraturan",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 11:31:55 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Peraturan berhasil dihapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09. Get Detail FAQ (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/faq/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "faq",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail FAQ",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/faq/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "faq",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 11:08:08 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 2,\n    \"id_admin\": 1,\n    \"pertanyaan\": \"Apakah ada jam malam?\",\n    \"jawaban\": \"Tidak ada jam malam, tetapi pagar akses utama dikunci otomatis pukul 23.00 WIB demi keamanan penghuni.\",\n    \"created_at\": \"2026-11-07T11:07:51.000000Z\",\n    \"updated_at\": \"2026-11-07T11:07:51.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "10. Get Detail Peraturan (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/peraturan/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "peraturan",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail Peraturan",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/peraturan/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "peraturan",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 11:06:42 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 2,\n    \"id_admin\": 1,\n    \"deskripsi\": \"Dilarang merokok\",\n    \"created_at\": \"2026-11-07T11:06:22.000000Z\",\n    \"updated_at\": \"2026-11-07T11:06:22.000000Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07. Fasilitas & Tempat Terdekat",
+      "item": [
+        {
+          "name": "01. Get Semua Fasilitas (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fasilitas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fasilitas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Fasilitas",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/fasilitas",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "fasilitas"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 12:00:01 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"id_admin\": null,\n      \"nama_fasilitas\": \"kasur\",\n      \"slug\": null,\n      \"kategori\": \"Umum\",\n      \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n      \"updated_at\": \"2026-11-06T01:37:01.000000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "02. Tambah Fasilitas Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_fasilitas\": \"Meja Belajar\",\n  \"kategori\": \"Kamar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/fasilitas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "fasilitas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Fasilitas Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_fasilitas\": \"Kamar Mandi Dalam\",\n  \"kategori\": \"Kamar\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/fasilitas",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "fasilitas"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 12:09:56 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Fasilitas berhasil ditambahkan\",\n  \"data\": {\n    \"nama_fasilitas\": \"Kamar Mandi Dalam\",\n    \"kategori\": \"Kamar\",\n    \"id_admin\": 1,\n    \"slug\": \"kamar-mandi-dalam\",\n    \"updated_at\": \"2026-11-06T12:09:56.000000Z\",\n    \"created_at\": \"2026-11-06T12:09:56.000000Z\",\n    \"id\": 2\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Nama Fasilitas Required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_fasilitas\": \"\",\n  \"kategori\": \"Kamar\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/fasilitas",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "fasilitas"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 06 Nov 2026 12:11:06 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The nama fasilitas field is required.\",\n  \"errors\": {\n    \"nama_fasilitas\": [\n      \"The nama fasilitas field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "03. Update Fasilitas",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_fasilitas\": \"Kamar Mandi Dalam & Water Heater\",\n  \"kategori\": \"Kamar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/fasilitas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "fasilitas",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Fasilitas Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_fasilitas\": \"Kamar Mandi Dalam & Water Heater\",\n  \"kategori\": \"Kamar\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/fasilitas/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "fasilitas",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:28:20 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Fasilitas berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_fasilitas\": \"Kamar Mandi Dalam & Water Heater\",\n    \"slug\": \"kamar-mandi-dalam-water-heater\",\n    \"kategori\": \"Kamar\",\n    \"created_at\": \"2026-11-06T01:37:01.000000Z\",\n    \"updated_at\": \"2026-11-07T04:28:20.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "04. Hapus Fasilitas",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/fasilitas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "fasilitas",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Fasilitas Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/fasilitas/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "fasilitas",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:30:03 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Fasilitas berhasil dihapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "05. Get Tempat Terdekat (Publik)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tempat-terdekat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tempat-terdekat"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - List Tempat Terdekat",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tempat-terdekat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tempat-terdekat"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:35:22 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "06. Tambah Tempat Terdekat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_tempat\": \"Rumah Sakit\",\n  \"jarak\": \"5 menit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/tempat-terdekat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "tempat-terdekat"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created - Tempat Terdekat Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_tempat\": \"Sekolah Vokasi UGM\",\n  \"jarak\": \"5 menit\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/tempat-terdekat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "tempat-terdekat"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:37:46 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Tempat terdekat berhasil ditambahkan\",\n  \"data\": {\n    \"nama_tempat\": \"Sekolah Vokasi UGM\",\n    \"jarak\": \"5 menit\",\n    \"id_admin\": 1,\n    \"updated_at\": \"2026-11-07T04:37:46.000000Z\",\n    \"created_at\": \"2026-11-07T04:37:46.000000Z\",\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "422 Unprocessable - Nama Tempat Required",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_tempat\": \"\",\n  \"jarak\": \"5 menit\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/tempat-terdekat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "tempat-terdekat"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:38:21 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The nama tempat field is required.\",\n  \"errors\": {\n    \"nama_tempat\": [\n      \"The nama tempat field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "07. Update Tempat Terdekat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_tempat\": \"Sekolah Vokasi UGM\",\n  \"jarak\": \"3 menit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/tempat-terdekat/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "tempat-terdekat",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Tempat Terdekat Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_tempat\": \"Sekolah Vokasi UGM\",\n  \"jarak\": \"3 menit\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/tempat-terdekat/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "tempat-terdekat",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:39:59 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Tempat terdekat berhasil diperbarui\",\n  \"data\": {\n    \"id\": 1,\n    \"id_admin\": 1,\n    \"nama_tempat\": \"Sekolah Vokasi UGM\",\n    \"jarak\": \"3 menit\",\n    \"created_at\": \"2026-11-07T04:37:46.000000Z\",\n    \"updated_at\": \"2026-11-07T04:39:59.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "08. Hapus Tempat Terdekat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/tempat-terdekat/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "tempat-terdekat",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Tempat Terdekat Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/tempat-terdekat/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "tempat-terdekat",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 04:41:51 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"message\": \"Tempat terdekat berhasil dihapus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "09. Get Detail Tempat Terdekat (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/tempat-terdekat/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "tempat-terdekat",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Detail Tempat Terdekat",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/tempat-terdekat/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "tempat-terdekat",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "host",
+                  "value": "localhost"
+                },
+                {
+                  "key": "connection",
+                  "value": "close"
+                },
+                {
+                  "key": "x-powered-by",
+                  "value": "PHP/8.5.12"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 07 Nov 2026 11:04:10 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 2,\n    \"id_admin\": 1,\n    \"nama_tempat\": \"Rumah Sakit\",\n    \"jarak\": \"5 menit\",\n    \"created_at\": \"2026-11-07T11:03:48.000000Z\",\n    \"updated_at\": \"2026-11-07T11:03:48.000000Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearer_token_1daq",
+      "secret": true
+    }
+  ]
+}

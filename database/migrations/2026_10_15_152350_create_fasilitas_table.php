@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('id_admin')->nullable()->constrained('admin');
             $table->string('nama_fasilitas');
+            $table->string('slug')->nullable();
             $table->string('kategori');
             $table->timestamps();
         });

@@ -19,6 +19,9 @@ return new class extends Migration
             $table->text('alamat');
             $table->string('instagram')->nullable();
             $table->string('tiktok')->nullable();
+            $table->string('video_1')->nullable();
+            $table->string('video_2')->nullable();
+            $table->string('video_3')->nullable();
             $table->text('visi')->nullable();
             $table->text('misi')->nullable();
             $table->timestamps();

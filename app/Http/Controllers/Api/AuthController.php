@@ -40,4 +40,27 @@ class AuthController extends Controller
             'message'=>'Logout Berhasil!'
         ], 200);
     }
+
+    public function gantiPassword(Request $request) {
+        $request->validate([
+            'password_lama' => 'required',
+            'password_baru' => 'required|min:8|confirmed',
+        ]);
+
+        if (!Hash::check($request->password_lama, $request->user()->password)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Password lama salah'
+            ], 400);
+        }
+
+        $request->user()->update([
+            'password' => Hash::make($request->password_baru)
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Password berhasil diubah'
+        ], 200);
+    }
 }

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Kamar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class KamarController extends Controller
 {
@@ -33,25 +35,51 @@ class KamarController extends Controller
         ], 200);
     }
 
+    public function showBySlug($slug) {
+        $kamar = Kamar::with('fasilitas')->where('slug', $slug)->first();
+
+        if (! $kamar) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kamar tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'data' => $kamar 
+        ], 200);
+    }
+
     public function store(Request $request){
         $validated = $request->validate([
             'nama_kamar' => 'required|string|max:255',
             'deskripsi' => 'required|string',
+            'jenis_kasur' => 'nullable|string|max:255',
+            'status' => 'nullable|in:available,not_available',
             'luas' => 'required|string',
             'kapasitas' => 'required|integer',
             'harga_harian' => 'required|numeric',
             'harga_mingguan' => 'required|numeric',
             'harga_bulanan' => 'required|numeric',
-            'gambar' => 'required|string',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'link_booking'  => 'nullable|string|max:500',
             'fasilitas_ids' => 'nullable|array',
             'fasilitas_ids.*' => 'exists:fasilitas,id',
         ]);
 
         $adminId = $request->user()->id;
-        $validated['id_admin'] = $adminId;
+
+        if ($request->hasFile('gambar')) {
+            $path = $request->file('gambar')->store('kamar', 'public');
+            $validated['gambar'] = $path;
+        }
 
         $fasilitasIds = $validated['fasilitas_ids'] ?? [];
         unset($validated['fasilitas_ids']);
+
+        $validated['id_admin'] = $adminId;
+        $validated['slug'] = Str::slug($request->nama_kamar);
 
         $kamar = Kamar::create($validated);
 
@@ -88,17 +116,29 @@ class KamarController extends Controller
             'harga_harian' => 'sometimes|required|numeric',
             'harga_mingguan' => 'sometimes|required|numeric',
             'harga_bulanan' => 'sometimes|required|numeric',
-            'gambar' => 'sometimes|required|string',
+            'gambar' => 'sometimes|image|mimes:jpeg,png,jpg,webp|max:2048',
             'fasilitas_ids' => 'nullable|array',
             'fasilitas_ids.*' => 'exists:fasilitas,id',
         ]);
 
         $adminId = $request->user()->id;
-        $validated['id_admin'] = $adminId;
+
+        if ($request->hasFile('gambar')){
+            if ($kamar->gambar){
+                Storage::disk('public')->delete($kamar->gambar);
+            }
+            $validated['gambar'] = $request->file('gambar')->store('kamar', 'public');
+        }
 
         $hasFasilitas = $request->has('fasilitas_ids');
         $fasilitasIds = $validated['fasilitas_ids'] ?? [];
         unset($validated['fasilitas_ids']);
+        
+        $validated['id_admin'] = $adminId;
+
+        if ($request->has('nama_kamar')){
+            $validated['slug'] = Str::slug($request->nama_kamar);
+        }
 
         $kamar->update($validated);
 
@@ -127,6 +167,10 @@ class KamarController extends Controller
                 'status' => 'error',
                 'message' => 'Kamar tidak ditemukan'
             ], 404);
+        }
+
+        if ($kamar->gambar){
+            Storage::disk('public')->delete($kamar->gambar);
         }
 
         $kamar->fasilitas()->detach();
