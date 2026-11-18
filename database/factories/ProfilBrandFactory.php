@@ -18,7 +18,18 @@ class ProfilBrandFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nama_brand' => 'Bale Hong Homestay',
+            'no_telp' => fake()->numerify('08##########'),
+            'alamat' => fake()->address(),
+            'hero_title' => fake()->sentence(),
+            'hero_description' => fake()->paragraph(),
+            'cerita_title' => fake()->sentence(),
+            'cerita_description' => fake()->paragraph(),
+            'instagram' => 'instagram.com/balehong',
+            'tiktok' => 'tiktok.com/@balehong',
+            'visi' => fake()->sentence(),
+            'misi' => fake()->paragraph(),
+            'maps_url' => fake()->url(),
         ];
     }
 }

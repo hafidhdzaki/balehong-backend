@@ -3,35 +3,41 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\TempatTerdekatResource;
 use App\Models\TempatTerdekat;
 use Illuminate\Http\Request;
 
 class TempatTerdekatController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return response()->json([
             'status' => 'success',
-            'data' => TempatTerdekat::all()
+            'data' => TempatTerdekatResource::collection(TempatTerdekat::all()),
         ], 200);
     }
 
-    public function show($id){
+    public function show($id)
+    {
         $tempat = TempatTerdekat::find($id);
 
         if (! $tempat) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Data tempat terdekat tidak ditemukan'
+                'message' => 'Data tempat terdekat tidak ditemukan',
             ], 404);
         }
 
         return response()->json([
             'status' => 'success',
-            'data' => $tempat
-        ], 200); 
+            'data' => new TempatTerdekatResource($tempat),
+        ], 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
             'nama_tempat' => 'required|string|max:255',
             'jarak' => 'required|string|max:255',
@@ -44,23 +50,26 @@ class TempatTerdekatController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Tempat terdekat berhasil ditambahkan',
-            'data' => $tempat
+            'data' => new TempatTerdekatResource($tempat),
         ], 201);
     }
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $tempat = TempatTerdekat::find($id);
 
         if (! $tempat) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Data tempat terdekat tidak ditemukan'
+                'message' => 'Data tempat terdekat tidak ditemukan',
             ], 404);
         }
 
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
             'nama_tempat' => 'sometimes|required|string|max:255',
-            'jarak' => 'sometimes|required|string|max:255'
+            'jarak' => 'sometimes|required|string|max:255',
         ]);
 
         $validated['id_admin'] = $request->user()->id;
@@ -69,18 +78,19 @@ class TempatTerdekatController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Tempat terdekat berhasil diperbarui',
-            'data' => $tempat
+            'message' => 'Data tempat terdekat berhasil diperbarui',
+            'data' => new TempatTerdekatResource($tempat),
         ], 200);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $tempat = TempatTerdekat::find($id);
 
         if (! $tempat) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Data tempat terdekat tidak ditemukan'
+                'message' => 'Data tempat terdekat tidak ditemukan',
             ], 404);
         }
 
@@ -88,7 +98,74 @@ class TempatTerdekatController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Tempat terdekat berhasil dihapus'
+            'message' => 'Data tempat terdekat berhasil dihapus',
         ], 200);
+    }
+
+    public function bulkSync(Request $request)
+    {
+        $items = $request->all();
+        if (isset($items['places']) && is_array($items['places'])) {
+            $items = $items['places'];
+        } elseif (isset($items['data']) && is_array($items['data'])) {
+            $items = $items['data'];
+        }
+
+        if (! is_array($items)) {
+            return response()->json(['status' => 'error', 'message' => 'Format data tidak valid'], 422);
+        }
+
+        $adminId = $request->user()->id;
+        $keepIds = [];
+        $saved = [];
+
+        foreach ($items as $item) {
+            $name = trim($item['nama_tempat'] ?? $item['name'] ?? '');
+            $distance = trim($item['jarak'] ?? $item['distance'] ?? '');
+            if ($name === '' || $distance === '') {
+                continue;
+            }
+            $id = $item['id'] ?? null;
+
+            $existing = is_numeric($id) ? TempatTerdekat::find($id) : null;
+
+            if ($existing) {
+                $existing->update([
+                    'nama_tempat' => $name,
+                    'jarak' => $distance,
+                    'id_admin' => $adminId,
+                ]);
+                $keepIds[] = $existing->id;
+                $saved[] = $existing;
+            } else {
+                $created = TempatTerdekat::create([
+                    'nama_tempat' => $name,
+                    'jarak' => $distance,
+                    'id_admin' => $adminId,
+                ]);
+                $keepIds[] = $created->id;
+                $saved[] = $created;
+            }
+        }
+
+        if (! empty($keepIds)) {
+            TempatTerdekat::whereNotIn('id', $keepIds)->delete();
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Tempat terdekat berhasil disinkronkan',
+            'data' => TempatTerdekatResource::collection(collect($saved)),
+        ], 200);
+    }
+
+    private function normalizeInput(Request $request): void
+    {
+        if ($request->has('name') && ! $request->has('nama_tempat')) {
+            $request->merge(['nama_tempat' => $request->input('name')]);
+        }
+        if ($request->has('distance') && ! $request->has('jarak')) {
+            $request->merge(['jarak' => $request->input('distance')]);
+        }
     }
 }

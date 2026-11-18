@@ -11,9 +11,11 @@ class TempatTerdekat extends Model
     use HasFactory;
 
     protected $table = 'tempat_terdekat';
+
     protected $guarded = [];
 
-    public function admin(): BelongsTo {
+    public function admin(): BelongsTo
+    {
         return $this->belongsTo(Admin::class, 'id_admin');
     }
 }

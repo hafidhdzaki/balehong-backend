@@ -6,7 +6,7 @@ use App\Models\Ulasan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Review>
+ * @extends Factory<Ulasan>
  */
 class UlasanFactory extends Factory
 {
@@ -18,7 +18,10 @@ class UlasanFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nama_pengunjung' => fake()->name(),
+            'rating' => fake()->numberBetween(1, 5),
+            'teks' => fake()->paragraph(),
+            'status' => 'publish',
         ];
     }
 }

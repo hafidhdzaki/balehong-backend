@@ -3,37 +3,43 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\FAQResource;
 use App\Models\FAQ;
 use Illuminate\Http\Request;
 
 class FAQController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $faq = FAQ::all();
 
         return response()->json([
             'status' => 'success',
-            'data' => $faq
+            'data' => FAQResource::collection($faq),
         ], 200);
     }
 
-    public function show($id) {
+    public function show($id)
+    {
         $faq = FAQ::find($id);
 
-        if (! $faq){
+        if (! $faq) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'FAQ tidak ditemukan'
+                'message' => 'FAQ tidak ditemukan',
             ], 404);
         }
 
         return response()->json([
             'status' => 'success',
-            'data' => $faq
+            'data' => new FAQResource($faq),
         ], 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
             'pertanyaan' => 'required|string|max:255',
             'jawaban' => 'required|string',
@@ -46,19 +52,22 @@ class FAQController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'FAQ ditambahkan',
-            'data' => $faq
+            'data' => new FAQResource($faq),
         ], 201);
     }
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $faq = FAQ::find($id);
 
-        if (! $faq){
+        if (! $faq) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'FAQ tidak ditemukan'
+                'message' => 'FAQ tidak ditemukan',
             ], 404);
         }
+
+        $this->normalizeInput($request);
 
         $validated = $request->validate([
             'pertanyaan' => 'sometimes|required|string|max:255',
@@ -71,18 +80,19 @@ class FAQController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'FAQ diperbarui',
-            'data' => $faq
+            'message' => 'FAQ berhasil diperbarui',
+            'data' => new FAQResource($faq),
         ], 200);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $faq = FAQ::find($id);
 
         if (! $faq) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'FAQ tidak ditemukan'
+                'message' => 'FAQ tidak ditemukan',
             ], 404);
         }
 
@@ -90,7 +100,17 @@ class FAQController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'FAQ dihapus'
+            'message' => 'FAQ berhasil dihapus',
         ], 200);
+    }
+
+    private function normalizeInput(Request $request): void
+    {
+        if ($request->has('question') && ! $request->has('pertanyaan')) {
+            $request->merge(['pertanyaan' => $request->input('question')]);
+        }
+        if ($request->has('answer') && ! $request->has('jawaban')) {
+            $request->merge(['jawaban' => $request->input('answer')]);
+        }
     }
 }

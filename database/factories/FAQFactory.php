@@ -18,7 +18,8 @@ class FAQFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'pertanyaan' => fake()->sentence().'?',
+            'jawaban' => fake()->paragraph(),
         ];
     }
 }

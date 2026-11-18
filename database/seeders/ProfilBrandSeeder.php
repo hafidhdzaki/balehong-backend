@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\ProfilBrand;
+use Illuminate\Database\Seeder;
 
 class ProfilBrandSeeder extends Seeder
 {

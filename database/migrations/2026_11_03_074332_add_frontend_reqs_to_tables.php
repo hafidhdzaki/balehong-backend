@@ -24,11 +24,11 @@ return new class extends Migration
         });
 
         Schema::table('profil_brand', function (Blueprint $table) {
-        $table->string('hero_title')->nullable();
-        $table->text('hero_description')->nullable();
-        $table->string('cerita_title')->nullable();
-        $table->text('cerita_description')->nullable();
-        $table->string('maps_url', 500)->nullable();
+            $table->string('hero_title')->nullable();
+            $table->text('hero_description')->nullable();
+            $table->string('cerita_title')->nullable();
+            $table->text('cerita_description')->nullable();
+            $table->string('maps_url', 500)->nullable();
         });
     }
 
@@ -38,8 +38,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('kamar', function (Blueprint $table) {
-            $table->dropColumn('slug');
-            $table->dropColumn('link_booking');
+            $table->dropColumn(['jenis_kasur', 'status', 'slug', 'link_booking']);
         });
 
         Schema::table('galeri', function (Blueprint $table) {

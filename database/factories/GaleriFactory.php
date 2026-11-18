@@ -18,7 +18,10 @@ class GaleriFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'foto' => 'galeri/placeholder.jpg',
+            'kategori' => fake()->randomElement(['Kamar', 'Area Umum', 'Lingkungan']),
+            'width' => 1200,
+            'height' => 800,
         ];
     }
 }

@@ -18,7 +18,7 @@ class PeraturanFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'deskripsi' => fake()->sentence(),
         ];
     }
 }

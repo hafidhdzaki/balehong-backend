@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Admin;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
@@ -14,10 +13,16 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+        $password = env('ADMIN_PASSWORD', 'password123');
+
+        if (app()->environment('production') && $password === 'password123') {
+            throw new \RuntimeException('Set ADMIN_PASSWORD yang kuat sebelum menjalankan seeder di produksi.');
+        }
+
         Admin::create([
-            'username' => 'admin_balehong',
-            'email' => 'admin@balehong.com',
-            'password' => Hash::make('password123'),
+            'username' => env('ADMIN_USERNAME', 'admin_balehong'),
+            'email' => env('ADMIN_EMAIL', 'admin@balehong.com'),
+            'password' => Hash::make($password),
         ]);
     }
 }

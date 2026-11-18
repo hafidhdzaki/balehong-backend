@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PeraturanResource;
 use App\Models\Peraturan;
 use Illuminate\Http\Request;
 
@@ -14,29 +15,33 @@ class PeraturanController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'data' => $peraturan
+            'data' => PeraturanResource::collection($peraturan),
         ], 200);
     }
 
-    public function show($id) {
+    public function show($id)
+    {
         $peraturan = Peraturan::find($id);
 
         if (! $peraturan) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Peraturan tidak ditemukan'
+                'message' => 'Peraturan tidak ditemukan',
             ], 404);
         }
 
         return response()->json([
             'status' => 'success',
-            'data' => $peraturan
+            'data' => new PeraturanResource($peraturan),
         ], 200);
     }
 
     public function store(Request $request)
     {
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
+            'judul' => 'nullable|string|max:255',
             'deskripsi' => 'required|string',
         ]);
 
@@ -47,7 +52,7 @@ class PeraturanController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Peraturan berhasil ditambahkan',
-            'data' => $peraturan
+            'data' => new PeraturanResource($peraturan),
         ], 201);
     }
 
@@ -55,15 +60,18 @@ class PeraturanController extends Controller
     {
         $peraturan = Peraturan::find($id);
 
-        if (!$peraturan) {
+        if (! $peraturan) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Peraturan tidak ditemukan'
+                'message' => 'Peraturan tidak ditemukan',
             ], 404);
         }
 
+        $this->normalizeInput($request);
+
         $validated = $request->validate([
-            'deskripsi' => 'required|string',
+            'judul' => 'sometimes|nullable|string|max:255',
+            'deskripsi' => 'sometimes|required|string',
         ]);
 
         $validated['id_admin'] = $request->user()->id;
@@ -73,7 +81,7 @@ class PeraturanController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Peraturan berhasil diperbarui',
-            'data' => $peraturan
+            'data' => new PeraturanResource($peraturan),
         ], 200);
     }
 
@@ -81,10 +89,10 @@ class PeraturanController extends Controller
     {
         $peraturan = Peraturan::find($id);
 
-        if (!$peraturan) {
+        if (! $peraturan) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Peraturan tidak ditemukan'
+                'message' => 'Peraturan tidak ditemukan',
             ], 404);
         }
 
@@ -92,7 +100,17 @@ class PeraturanController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Peraturan berhasil dihapus'
+            'message' => 'Peraturan berhasil dihapus',
         ], 200);
+    }
+
+    private function normalizeInput(Request $request): void
+    {
+        if ($request->has('title') && ! $request->has('judul')) {
+            $request->merge(['judul' => $request->input('title')]);
+        }
+        if ($request->has('description') && ! $request->has('deskripsi')) {
+            $request->merge(['deskripsi' => $request->input('description')]);
+        }
     }
 }

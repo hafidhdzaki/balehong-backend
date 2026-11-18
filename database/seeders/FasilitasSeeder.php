@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Fasilitas;
+use Illuminate\Database\Seeder;
 
 class FasilitasSeeder extends Seeder
 {
@@ -14,7 +13,8 @@ class FasilitasSeeder extends Seeder
     public function run(): void
     {
         Fasilitas::create([
-            'nama_fasilitas' =>  'kasur',
+            'nama_fasilitas' => 'kasur',
+            'slug' => 'kasur',
             'kategori' => 'Umum',
         ]);
     }
