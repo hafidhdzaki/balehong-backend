@@ -129,4 +129,137 @@ class KamarTest extends TestCase
 
         $response->assertCreated()->assertJsonPath('data.slug', 'duplikat-2');
     }
+
+    public function test_store_gambar_appends_image_without_deleting_existing(): void
+    {
+        $kamar = Kamar::factory()->create(['gambar' => 'kamar/initial.jpg']);
+        Storage::disk('public')->put('kamar/initial.jpg', 'initial');
+        $initial = $kamar->gambarKamar()->create([
+            'path' => 'kamar/initial.jpg',
+            'is_cover' => true,
+            'urutan' => 0,
+        ]);
+
+        $response = $this->post("/api/admin/kamar/{$kamar->id}/gambar", [
+            'gambar' => [$this->fakeImage('added.png')],
+        ], ['Accept' => 'application/json']);
+
+        $response->assertCreated()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonCount(2, 'kamar.gambar_kamar');
+
+        $this->assertSame(2, $kamar->gambarKamar()->count());
+        Storage::disk('public')->assertExists('kamar/initial.jpg');
+
+        $added = $kamar->gambarKamar()->where('id', '!=', $initial->id)->first();
+        $this->assertNotNull($added);
+        $this->assertSame(1, $added->urutan);
+        $this->assertFalse($added->is_cover);
+        Storage::disk('public')->assertExists($added->path);
+    }
+
+    public function test_destroy_gambar_removes_single_image_and_updates_cover_if_needed(): void
+    {
+        $kamar = Kamar::factory()->create(['gambar' => 'kamar/img1.jpg']);
+        Storage::disk('public')->put('kamar/img1.jpg', 'img1');
+        Storage::disk('public')->put('kamar/img2.jpg', 'img2');
+
+        $img1 = $kamar->gambarKamar()->create([
+            'path' => 'kamar/img1.jpg',
+            'is_cover' => true,
+            'urutan' => 0,
+        ]);
+        $img2 = $kamar->gambarKamar()->create([
+            'path' => 'kamar/img2.jpg',
+            'is_cover' => false,
+            'urutan' => 1,
+        ]);
+
+        // Delete the cover image (img1)
+        $response = $this->deleteJson("/api/admin/kamar/{$kamar->id}/gambar/{$img1->id}");
+
+        $response->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('data.id', $img1->id)
+            ->assertJsonCount(1, 'kamar.gambar_kamar');
+
+        Storage::disk('public')->assertMissing('kamar/img1.jpg');
+        Storage::disk('public')->assertExists('kamar/img2.jpg');
+        $this->assertSame(1, $kamar->gambarKamar()->count());
+
+        // Cover should have fallen back to img2
+        $kamar->refresh();
+        $img2->refresh();
+        $this->assertTrue($img2->is_cover);
+        $this->assertSame('kamar/img2.jpg', $kamar->gambar);
+    }
+
+    public function test_destroy_gambar_returns_404_if_image_belongs_to_another_room(): void
+    {
+        $kamar1 = Kamar::factory()->create();
+        $kamar2 = Kamar::factory()->create();
+
+        $imgOther = $kamar2->gambarKamar()->create([
+            'path' => 'kamar/other.jpg',
+            'is_cover' => true,
+            'urutan' => 0,
+        ]);
+
+        $response = $this->deleteJson("/api/admin/kamar/{$kamar1->id}/gambar/{$imgOther->id}");
+        $response->assertNotFound();
+    }
+
+    public function test_set_cover_gambar_switches_cover(): void
+    {
+        $kamar = Kamar::factory()->create(['gambar' => 'kamar/img1.jpg']);
+        $img1 = $kamar->gambarKamar()->create([
+            'path' => 'kamar/img1.jpg',
+            'is_cover' => true,
+            'urutan' => 0,
+        ]);
+        $img2 = $kamar->gambarKamar()->create([
+            'path' => 'kamar/img2.jpg',
+            'is_cover' => false,
+            'urutan' => 1,
+        ]);
+
+        $response = $this->putJson("/api/admin/kamar/{$kamar->id}/gambar/{$img2->id}/cover");
+        $response->assertOk()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('data.is_cover', true);
+
+        $kamar->refresh();
+        $img1->refresh();
+        $img2->refresh();
+
+        $this->assertFalse($img1->is_cover);
+        $this->assertTrue($img2->is_cover);
+        $this->assertSame('kamar/img2.jpg', $kamar->gambar);
+    }
+
+    public function test_room_image_endpoints_work_with_rooms_and_images_aliases(): void
+    {
+        $kamar = Kamar::factory()->create(['gambar' => 'kamar/initial.jpg']);
+        Storage::disk('public')->put('kamar/initial.jpg', 'initial');
+        $initial = $kamar->gambarKamar()->create([
+            'path' => 'kamar/initial.jpg',
+            'is_cover' => true,
+            'urutan' => 0,
+        ]);
+
+        // Test POST /admin/rooms/{id}/images
+        $response = $this->post("/api/admin/rooms/{$kamar->id}/images", [
+            'images' => [$this->fakeImage('alias.png')],
+        ], ['Accept' => 'application/json']);
+
+        $response->assertCreated();
+        $this->assertSame(2, $kamar->gambarKamar()->count());
+
+        $newImg = $kamar->gambarKamar()->where('id', '!=', $initial->id)->first();
+
+        // Test DELETE /admin/rooms/{id}/images/{gid}
+        $delResponse = $this->deleteJson("/api/admin/rooms/{$kamar->id}/images/{$newImg->id}");
+        $delResponse->assertOk();
+        $this->assertSame(1, $kamar->gambarKamar()->count());
+    }
 }

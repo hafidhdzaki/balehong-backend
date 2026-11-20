@@ -54,10 +54,19 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::post('/kamar', [KamarController::class, 'store']);
     Route::match(['put', 'post'], '/kamar/{id}', [KamarController::class, 'update']);
     Route::delete('/kamar/{id}', [KamarController::class, 'destroy']);
+    Route::post('/kamar/{id}/gambar', [KamarController::class, 'storeGambar']);
+    Route::delete('/kamar/{id}/gambar/{gid}', [KamarController::class, 'destroyGambar']);
+    Route::match(['put', 'patch', 'post'], '/kamar/{id}/gambar/{gid}/cover', [KamarController::class, 'setCoverGambar']);
 
     Route::post('/rooms', [KamarController::class, 'store']);
     Route::match(['put', 'post'], '/rooms/{id}', [KamarController::class, 'update']);
     Route::delete('/rooms/{id}', [KamarController::class, 'destroy']);
+    Route::post('/rooms/{id}/gambar', [KamarController::class, 'storeGambar']);
+    Route::delete('/rooms/{id}/gambar/{gid}', [KamarController::class, 'destroyGambar']);
+    Route::match(['put', 'patch', 'post'], '/rooms/{id}/gambar/{gid}/cover', [KamarController::class, 'setCoverGambar']);
+    Route::post('/rooms/{id}/images', [KamarController::class, 'storeGambar']);
+    Route::delete('/rooms/{id}/images/{gid}', [KamarController::class, 'destroyGambar']);
+    Route::match(['put', 'patch', 'post'], '/rooms/{id}/images/{gid}/cover', [KamarController::class, 'setCoverGambar']);
 
     Route::post('/fasilitas/bulk', [FasilitasController::class, 'bulkSync']);
     Route::put('/fasilitas/bulk', [FasilitasController::class, 'bulkSync']);
