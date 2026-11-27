@@ -7,6 +7,7 @@ use App\Http\Resources\KamarResource;
 use App\Models\Fasilitas;
 use App\Models\Kamar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -76,45 +77,55 @@ class KamarController extends Controller
             'jenis_kasur' => 'nullable|string|max:255',
             'status' => 'nullable|in:available,not_available',
             'luas' => 'nullable|string',
-            'kapasitas' => 'required|integer',
-            'harga_harian' => 'required|numeric',
-            'harga_mingguan' => 'required|numeric',
-            'harga_bulanan' => 'required|numeric',
+            'kapasitas' => 'required|integer|min:1|max:100',
+            'harga_harian' => 'required|numeric|min:0|max:9999999999',
+            'harga_mingguan' => 'required|numeric|min:0|max:9999999999',
+            'harga_bulanan' => 'required|numeric|min:0|max:9999999999',
             'gambar' => 'required|array|min:1',
             'gambar.*' => 'image|mimes:jpeg,png,jpg,webp|max:10240',
             'cover_index' => 'nullable|integer|min:0',
-            'link_booking' => 'nullable|string|max:500',
-            'link_traveloka' => 'nullable|string|max:500',
-            'link_agoda' => 'nullable|string|max:500',
-            'link_tiketcom' => 'nullable|string|max:500',
+            'link_booking' => 'nullable|url:http,https|max:500',
+            'link_traveloka' => 'nullable|url:http,https|max:500',
+            'link_agoda' => 'nullable|url:http,https|max:500',
+            'link_tiketcom' => 'nullable|url:http,https|max:500',
             'fasilitas_ids' => 'nullable|array',
             'fasilitas_ids.*' => 'exists:fasilitas,id',
+            'fasilitas_labels' => 'nullable|array|max:50',
+            'fasilitas_labels.*' => 'string|max:255',
         ]);
 
         $adminId = $request->user()->id;
         $files = array_values($request->file('gambar'));
         $coverIndex = $this->resolveCoverIndex($request, count($files));
-        $stored = $this->storeFiles($files);
 
         unset($validated['gambar'], $validated['cover_index']);
 
         $fasilitasIds = $validated['fasilitas_ids'] ?? [];
-        unset($validated['fasilitas_ids']);
+        $fasilitasLabels = $validated['fasilitas_labels'] ?? [];
+        unset($validated['fasilitas_ids'], $validated['fasilitas_labels']);
 
         $validated['id_admin'] = $adminId;
-        $validated['slug'] = Kamar::generateUniqueSlug($request->nama_kamar);
+        $validated['slug'] = Kamar::generateUniqueSlug($validated['nama_kamar']);
+
+        // File ditulis lebih dulu agar path-nya diketahui; jika DB gagal, file dibersihkan lagi.
+        $stored = $this->storeFiles($files);
         $validated['gambar'] = $stored[$coverIndex]['path'];
 
-        $kamar = Kamar::create($validated);
+        try {
+            $kamar = DB::transaction(function () use ($validated, $stored, $coverIndex, $fasilitasIds, $fasilitasLabels, $adminId) {
+                $kamar = Kamar::create($validated);
+                $this->syncGambarKamar($kamar, $stored, $coverIndex);
 
-        $this->syncGambarKamar($kamar, $stored, $coverIndex);
+                $ids = $this->resolveFasilitasIds($fasilitasIds, $fasilitasLabels, $adminId);
+                if ($ids !== []) {
+                    $kamar->fasilitas()->sync($this->pivotData($ids, $adminId));
+                }
 
-        if (! empty($fasilitasIds)) {
-            $syncData = [];
-            foreach ($fasilitasIds as $fasilitasId) {
-                $syncData[$fasilitasId] = ['id_admin' => $adminId];
-            }
-            $kamar->fasilitas()->sync($syncData);
+                return $kamar;
+            });
+        } catch (\Throwable $e) {
+            $this->deleteFiles(array_column($stored, 'path'));
+            throw $e;
         }
 
         return response()->json([
@@ -143,19 +154,21 @@ class KamarController extends Controller
             'jenis_kasur' => 'sometimes|nullable|string|max:255',
             'status' => 'sometimes|in:available,not_available',
             'luas' => 'sometimes|nullable|string',
-            'kapasitas' => 'sometimes|required|integer',
-            'harga_harian' => 'sometimes|required|numeric',
-            'harga_mingguan' => 'sometimes|required|numeric',
-            'harga_bulanan' => 'sometimes|required|numeric',
+            'kapasitas' => 'sometimes|required|integer|min:1|max:100',
+            'harga_harian' => 'sometimes|required|numeric|min:0|max:9999999999',
+            'harga_mingguan' => 'sometimes|required|numeric|min:0|max:9999999999',
+            'harga_bulanan' => 'sometimes|required|numeric|min:0|max:9999999999',
             'gambar' => 'sometimes|array|min:1',
             'gambar.*' => 'image|mimes:jpeg,png,jpg,webp|max:10240',
             'cover_index' => 'nullable|integer|min:0',
-            'link_booking' => 'sometimes|nullable|string|max:500',
-            'link_traveloka' => 'sometimes|nullable|string|max:500',
-            'link_agoda' => 'sometimes|nullable|string|max:500',
-            'link_tiketcom' => 'sometimes|nullable|string|max:500',
+            'link_booking' => 'sometimes|nullable|url:http,https|max:500',
+            'link_traveloka' => 'sometimes|nullable|url:http,https|max:500',
+            'link_agoda' => 'sometimes|nullable|url:http,https|max:500',
+            'link_tiketcom' => 'sometimes|nullable|url:http,https|max:500',
             'fasilitas_ids' => 'nullable|array',
             'fasilitas_ids.*' => 'exists:fasilitas,id',
+            'fasilitas_labels' => 'nullable|array|max:50',
+            'fasilitas_labels.*' => 'string|max:255',
         ]);
 
         $adminId = $request->user()->id;
@@ -165,34 +178,47 @@ class KamarController extends Controller
         unset($validated['gambar'], $validated['cover_index']);
 
         $hasFasilitas = $request->has('fasilitas_ids');
-        $fasilitasIds = $validated['fasilitas_ids'] ?? [];
-        unset($validated['fasilitas_ids']);
+        $fasilitasIds = is_array($validated['fasilitas_ids'] ?? null) ? $validated['fasilitas_ids'] : [];
+        $fasilitasLabels = $validated['fasilitas_labels'] ?? [];
+        unset($validated['fasilitas_ids'], $validated['fasilitas_labels']);
 
         $validated['id_admin'] = $adminId;
 
+        $stored = [];
+        $coverIndex = 0;
         if ($hasGambar) {
-            $this->deleteGambarKamar($kamar);
-
             $coverIndex = $this->resolveCoverIndex($request, count($files));
             $stored = $this->storeFiles($files);
             $validated['gambar'] = $stored[$coverIndex]['path'];
         }
 
-        $kamar->update($validated);
+        $oldPaths = [];
 
-        if ($hasGambar) {
-            $this->syncGambarKamar($kamar, $stored, $coverIndex);
-        }
-
-        if ($hasFasilitas) {
-            $syncData = [];
-            if (is_array($fasilitasIds)) {
-                foreach ($fasilitasIds as $fasilitasId) {
-                    $syncData[$fasilitasId] = ['id_admin' => $adminId];
+        try {
+            DB::transaction(function () use ($kamar, $validated, $hasGambar, $stored, $coverIndex, $hasFasilitas, $fasilitasIds, $fasilitasLabels, $adminId, &$oldPaths) {
+                if ($hasGambar) {
+                    $oldPaths = $this->collectGambarPaths($kamar);
+                    $kamar->gambarKamar()->delete();
                 }
-            }
-            $kamar->fasilitas()->sync($syncData);
+
+                $kamar->update($validated);
+
+                if ($hasGambar) {
+                    $this->syncGambarKamar($kamar, $stored, $coverIndex);
+                }
+
+                if ($hasFasilitas) {
+                    $ids = $this->resolveFasilitasIds($fasilitasIds, $fasilitasLabels, $adminId);
+                    $kamar->fasilitas()->sync($this->pivotData($ids, $adminId));
+                }
+            });
+        } catch (\Throwable $e) {
+            $this->deleteFiles(array_column($stored, 'path'));
+            throw $e;
         }
+
+        // File lama baru dihapus setelah transaksi berhasil.
+        $this->deleteFiles($oldPaths);
 
         return response()->json([
             'status' => 'success',
@@ -212,10 +238,16 @@ class KamarController extends Controller
             ], 404);
         }
 
-        $this->deleteGambarKamar($kamar);
+        $paths = [];
 
-        $kamar->fasilitas()->detach();
-        $kamar->delete();
+        DB::transaction(function () use ($kamar, &$paths) {
+            $paths = $this->collectGambarPaths($kamar);
+            $kamar->gambarKamar()->delete();
+            $kamar->fasilitas()->detach();
+            $kamar->delete();
+        });
+
+        $this->deleteFiles($paths);
 
         return response()->json([
             'status' => 'success',
@@ -249,26 +281,37 @@ class KamarController extends Controller
         $startUrutan = $hasExistingImages ? $maxUrutan + 1 : 0;
 
         $hasExistingCover = $kamar->gambarKamar()->where('is_cover', true)->exists();
-        $wantsCover = $request->boolean('is_cover') || (! $hasExistingCover && ! $kamar->gambar);
+        // Kamar selalu harus punya tepat satu sampul: jika belum ada baris sampul (mis. kamar lama
+        // yang hanya punya kolom `gambar`), gambar baru otomatis menjadi sampul.
+        $wantsCover = $request->boolean('is_cover') || ! $hasExistingCover;
         $coverIndex = $request->has('cover_index')
             ? $this->resolveCoverIndex($request, count($files))
             : ($wantsCover ? 0 : null);
 
         $stored = $this->storeFiles($files, $startUrutan);
 
-        if ($coverIndex !== null) {
-            $kamar->gambarKamar()->update(['is_cover' => false]);
-            $kamar->update(['gambar' => $stored[$coverIndex]['path']]);
-        }
+        try {
+            $created = DB::transaction(function () use ($kamar, $stored, $coverIndex) {
+                if ($coverIndex !== null) {
+                    $kamar->gambarKamar()->update(['is_cover' => false]);
+                    $kamar->update(['gambar' => $stored[$coverIndex]['path']]);
+                }
 
-        $created = $this->syncGambarKamar($kamar, $stored, $coverIndex);
+                $created = $this->syncGambarKamar($kamar, $stored, $coverIndex);
 
-        if (! $kamar->gambar && count($created) > 0) {
-            $first = $kamar->gambarKamar()->orderBy('urutan')->first();
-            if ($first) {
-                $first->update(['is_cover' => true]);
-                $kamar->update(['gambar' => $first->path]);
-            }
+                if (! $kamar->gambar && count($created) > 0) {
+                    $first = $kamar->gambarKamar()->orderBy('urutan')->first();
+                    if ($first) {
+                        $first->update(['is_cover' => true]);
+                        $kamar->update(['gambar' => $first->path]);
+                    }
+                }
+
+                return $created;
+            });
+        } catch (\Throwable $e) {
+            $this->deleteFiles(array_column($stored, 'path'));
+            throw $e;
         }
 
         $formatted = array_map(function ($gambar) {
@@ -310,22 +353,32 @@ class KamarController extends Controller
             ], 404);
         }
 
-        if ($gambar->path) {
-            Storage::disk('public')->delete($gambar->path);
+        // Invarian: kamar harus selalu punya minimal satu gambar (kolom kamar.gambar NOT NULL).
+        // Untuk mengganti gambar, unggah yang baru lebih dulu lalu hapus yang lama.
+        if ($kamar->gambarKamar()->count() <= 1) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kamar harus memiliki minimal satu gambar. Unggah gambar pengganti sebelum menghapus gambar ini.',
+            ], 422);
         }
 
-        $wasCover = $gambar->is_cover || ($kamar->gambar === $gambar->path);
-        $gambar->delete();
+        $path = $gambar->path;
 
-        if ($wasCover) {
-            $nextCover = $kamar->gambarKamar()->orderBy('urutan')->first();
-            if ($nextCover) {
-                $nextCover->update(['is_cover' => true]);
-                $kamar->update(['gambar' => $nextCover->path]);
-            } else {
-                $kamar->update(['gambar' => null]);
+        DB::transaction(function () use ($kamar, $gambar) {
+            $wasCover = $gambar->is_cover || ($kamar->gambar === $gambar->path);
+            $gambar->delete();
+
+            if ($wasCover) {
+                $nextCover = $kamar->gambarKamar()->orderBy('urutan')->first();
+                if ($nextCover) {
+                    $nextCover->update(['is_cover' => true]);
+                    $kamar->update(['gambar' => $nextCover->path]);
+                }
             }
-        }
+        });
+
+        // File fisik dihapus setelah transaksi berhasil.
+        $this->deleteFiles([$path]);
 
         return response()->json([
             'status' => 'success',
@@ -357,9 +410,11 @@ class KamarController extends Controller
             ], 404);
         }
 
-        $kamar->gambarKamar()->update(['is_cover' => false]);
-        $gambar->update(['is_cover' => true]);
-        $kamar->update(['gambar' => $gambar->path]);
+        DB::transaction(function () use ($kamar, $gambar) {
+            $kamar->gambarKamar()->update(['is_cover' => false]);
+            $gambar->update(['is_cover' => true]);
+            $kamar->update(['gambar' => $gambar->path]);
+        });
 
         return response()->json([
             'status' => 'success',
@@ -418,8 +473,11 @@ class KamarController extends Controller
             }
         }
         if ($request->has('facilities') && ! $request->has('fasilitas_ids')) {
+            // Tidak ada tulis-DB di sini (dipanggil sebelum validasi). Nama fasilitas baru
+            // dibuat oleh resolveFasilitasIds() di dalam transaksi, setelah validasi lolos.
             $raw = $request->input('facilities');
             $ids = [];
+            $labels = [];
             if (is_array($raw)) {
                 foreach ($raw as $item) {
                     if (is_numeric($item)) {
@@ -427,23 +485,16 @@ class KamarController extends Controller
                     } elseif (is_array($item) && isset($item['id']) && is_numeric($item['id'])) {
                         $ids[] = (int) $item['id'];
                     } elseif (is_string($item) && trim($item) !== '') {
-                        $label = trim($item);
-                        $fac = Fasilitas::firstOrCreate(
-                            ['slug' => Str::slug($label)],
-                            ['nama_fasilitas' => $label, 'kategori' => 'Kamar', 'id_admin' => $request->user()?->id]
-                        );
-                        $ids[] = $fac->id;
-                    } elseif (is_array($item) && isset($item['label']) && is_string($item['label'])) {
-                        $label = trim($item['label']);
-                        $fac = Fasilitas::firstOrCreate(
-                            ['slug' => Str::slug($label)],
-                            ['nama_fasilitas' => $label, 'kategori' => 'Kamar', 'id_admin' => $request->user()?->id]
-                        );
-                        $ids[] = $fac->id;
+                        $labels[] = trim($item);
+                    } elseif (is_array($item) && isset($item['label']) && is_string($item['label']) && trim($item['label']) !== '') {
+                        $labels[] = trim($item['label']);
                     }
                 }
             }
-            $request->merge(['fasilitas_ids' => $ids]);
+            $request->merge([
+                'fasilitas_ids' => $ids,
+                'fasilitas_labels' => array_values(array_unique($labels)),
+            ]);
         }
     }
 
@@ -514,16 +565,71 @@ class KamarController extends Controller
         return $created;
     }
 
-    private function deleteGambarKamar(Kamar $kamar): void
+    /**
+     * Semua path file milik kamar (baris gambar_kamar + kolom lama kamar.gambar), unik dan tidak kosong.
+     *
+     * @return list<string>
+     */
+    private function collectGambarPaths(Kamar $kamar): array
     {
-        foreach ($kamar->gambarKamar()->get() as $gambar) {
-            Storage::disk('public')->delete($gambar->path);
-        }
+        $paths = $kamar->gambarKamar()->pluck('path')->all();
 
         if ($kamar->gambar) {
-            Storage::disk('public')->delete($kamar->gambar);
+            $paths[] = $kamar->gambar;
         }
 
-        $kamar->gambarKamar()->delete();
+        return array_values(array_unique(array_filter($paths)));
+    }
+
+    /**
+     * @param  list<string|null>  $paths
+     */
+    private function deleteFiles(array $paths): void
+    {
+        foreach (array_filter($paths) as $path) {
+            Storage::disk('public')->delete($path);
+        }
+    }
+
+    /**
+     * Gabungkan id fasilitas yang dikirim dengan fasilitas dari nama (dibuat bila belum ada).
+     * Harus dipanggil di dalam transaksi.
+     *
+     * @param  list<int|string>  $ids
+     * @param  list<string>  $labels
+     * @return list<int>
+     */
+    private function resolveFasilitasIds(array $ids, array $labels, int $adminId): array
+    {
+        $resolved = array_map('intval', $ids);
+
+        foreach ($labels as $label) {
+            $slug = Str::slug($label);
+            if ($slug === '') {
+                continue;
+            }
+
+            $fasilitas = Fasilitas::firstOrCreate(
+                ['slug' => $slug, 'kategori' => 'Kamar'],
+                ['nama_fasilitas' => $label, 'id_admin' => $adminId]
+            );
+            $resolved[] = $fasilitas->id;
+        }
+
+        return array_values(array_unique($resolved));
+    }
+
+    /**
+     * @param  list<int>  $ids
+     * @return array<int, array{id_admin: int}>
+     */
+    private function pivotData(array $ids, int $adminId): array
+    {
+        $data = [];
+        foreach ($ids as $id) {
+            $data[$id] = ['id_admin' => $adminId];
+        }
+
+        return $data;
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\TempatTerdekatResource;
 use App\Models\TempatTerdekat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TempatTerdekatController extends Controller
 {
@@ -115,42 +116,60 @@ class TempatTerdekatController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Format data tidak valid'], 422);
         }
 
-        $adminId = $request->user()->id;
-        $keepIds = [];
-        $saved = [];
-
         foreach ($items as $item) {
-            $name = trim($item['nama_tempat'] ?? $item['name'] ?? '');
-            $distance = trim($item['jarak'] ?? $item['distance'] ?? '');
-            if ($name === '' || $distance === '') {
-                continue;
+            if (! is_array($item)) {
+                return response()->json(['status' => 'error', 'message' => 'Format data tidak valid'], 422);
             }
-            $id = $item['id'] ?? null;
 
-            $existing = is_numeric($id) ? TempatTerdekat::find($id) : null;
+            $name = trim((string) ($item['nama_tempat'] ?? $item['name'] ?? ''));
+            $distance = trim((string) ($item['jarak'] ?? $item['distance'] ?? ''));
 
-            if ($existing) {
-                $existing->update([
-                    'nama_tempat' => $name,
-                    'jarak' => $distance,
-                    'id_admin' => $adminId,
-                ]);
-                $keepIds[] = $existing->id;
-                $saved[] = $existing;
-            } else {
-                $created = TempatTerdekat::create([
-                    'nama_tempat' => $name,
-                    'jarak' => $distance,
-                    'id_admin' => $adminId,
-                ]);
-                $keepIds[] = $created->id;
-                $saved[] = $created;
+            if (mb_strlen($name) > 255 || mb_strlen($distance) > 255) {
+                return response()->json(['status' => 'error', 'message' => 'Nama tempat dan jarak maksimal 255 karakter'], 422);
             }
         }
 
-        if (! empty($keepIds)) {
-            TempatTerdekat::whereNotIn('id', $keepIds)->delete();
-        }
+        $adminId = $request->user()->id;
+
+        $saved = DB::transaction(function () use ($items, $adminId) {
+            $keepIds = [];
+            $saved = [];
+
+            foreach ($items as $item) {
+                $name = trim((string) ($item['nama_tempat'] ?? $item['name'] ?? ''));
+                $distance = trim((string) ($item['jarak'] ?? $item['distance'] ?? ''));
+                if ($name === '' || $distance === '') {
+                    continue;
+                }
+                $id = $item['id'] ?? null;
+
+                $existing = is_numeric($id) ? TempatTerdekat::find($id) : null;
+
+                if ($existing) {
+                    $existing->update([
+                        'nama_tempat' => $name,
+                        'jarak' => $distance,
+                        'id_admin' => $adminId,
+                    ]);
+                    $keepIds[] = $existing->id;
+                    $saved[] = $existing;
+                } else {
+                    $created = TempatTerdekat::create([
+                        'nama_tempat' => $name,
+                        'jarak' => $distance,
+                        'id_admin' => $adminId,
+                    ]);
+                    $keepIds[] = $created->id;
+                    $saved[] = $created;
+                }
+            }
+
+            if (! empty($keepIds)) {
+                TempatTerdekat::whereNotIn('id', $keepIds)->delete();
+            }
+
+            return $saved;
+        });
 
         return response()->json([
             'status' => 'success',

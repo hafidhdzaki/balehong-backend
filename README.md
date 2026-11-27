@@ -7,6 +7,59 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Bale Hong Stay API: catatan operasional
+
+Backend REST API (Laravel + Sanctum) untuk situs Bale Hong Stay.
+
+### Menjalankan
+
+```bash
+cp .env.example .env        # lalu isi DB_*, APP_URL, CORS_ALLOWED_ORIGINS, ADMIN_PASSWORD
+composer install            # butuh PHP >= 8.4.1 (composer.lock memakai Symfony 8.1)
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link    # wajib: gambar disajikan dari /storage
+php artisan test            # seluruh test memakai SQLite in-memory
+```
+
+### Pengaturan penting (`.env`)
+
+| Variabel | Catatan |
+|---|---|
+| `APP_DEBUG` | **Produksi wajib `false`.** `true` membocorkan SQL dan path server pada respons error. |
+| `APP_URL` | Harus alamat yang bisa dijangkau **browser** (dipakai untuk URL gambar `/storage/...`). |
+| `CORS_ALLOWED_ORIGINS` | Daftar origin frontend dipisah koma. Isi dengan domain produksi frontend. |
+| `SANCTUM_TOKEN_EXPIRATION` | Masa berlaku token admin (menit), default 480. Setelah itu admin diminta login ulang. |
+| `ADMIN_PASSWORD` | Password admin awal untuk seeder (seeder menolak password bawaan di produksi). |
+
+Token kedaluwarsa dibersihkan harian oleh scheduler (`sanctum:prune-expired`). Jalankan
+`php artisan schedule:work` atau pasang cron `* * * * * php artisan schedule:run`.
+Token kedaluwarsa tetap ditolak walau scheduler tidak berjalan.
+
+### Aturan data gambar kamar
+
+- Setiap kamar harus punya **minimal satu gambar** dan **tepat satu sampul**. Menghapus gambar
+  terakhir ditolak dengan HTTP 422; untuk mengganti, unggah gambar baru lebih dulu lalu hapus yang lama.
+- Operasi yang menyentuh DB dan file dilakukan dalam transaksi: file lama baru dihapus setelah
+  commit, dan file baru dibersihkan bila transaksi gagal.
+- Kamar lama yang datanya tidak konsisten dapat dipulihkan dengan:
+
+```bash
+php artisan kamar:repair-covers --dry-run   # lihat dulu apa yang akan diubah
+php artisan kamar:repair-covers
+```
+
+Command ini juga melaporkan kamar yang file gambarnya hilang dari disk (harus diunggah ulang
+lewat panel admin).
+
+### Validasi yang ditegakkan server
+
+Kapasitas 1-100, harga 0 sampai 9.999.999.999, link booking/profil/video hanya `http(s)`,
+kategori galeri hanya `Kamar|Fasilitas|Suasana|Pengunjung`, teks ulasan maks. 1000 karakter
+dan nama pengunjung maks. 100 karakter.
+
+---
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

@@ -35,11 +35,11 @@ class GaleriTest extends TestCase
         Storage::disk('public')->put('galeri/old.jpg', 'old');
 
         $response = $this->put("/api/admin/galeri/{$galeri->id}", [
-            'kategori' => 'Area Umum',
+            'kategori' => 'Suasana',
             'foto' => $this->fakeImage('new.png'),
         ], ['Accept' => 'application/json']);
 
-        $response->assertOk()->assertJsonPath('data.kategori', 'Area Umum');
+        $response->assertOk()->assertJsonPath('data.kategori', 'Suasana');
 
         $galeri->refresh();
         $this->assertNotSame('galeri/old.jpg', $galeri->foto);

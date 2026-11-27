@@ -65,9 +65,9 @@ class UlasanController extends Controller
         }
 
         $validated = $request->validate([
-            'nama_pengunjung' => 'nullable|string|max:255',
+            'nama_pengunjung' => 'nullable|string|max:100',
             'rating' => 'required|integer|min:1|max:5',
-            'teks' => 'required|string',
+            'teks' => 'required|string|max:1000',
         ]);
 
         $nama = trim((string) ($validated['nama_pengunjung'] ?? ''));

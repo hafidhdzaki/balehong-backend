@@ -30,7 +30,11 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $token = $admin->createToken('admin-token')->plainTextToken;
+        // Masa berlaku token (menit) diatur lewat SANCTUM_TOKEN_EXPIRATION; null = tidak kedaluwarsa.
+        $minutes = config('sanctum.expiration');
+        $expiresAt = $minutes ? now()->addMinutes((int) $minutes) : null;
+
+        $token = $admin->createToken('admin-token', ['*'], $expiresAt)->plainTextToken;
 
         return response()->json([
             'message' => 'Login Berhasil!',

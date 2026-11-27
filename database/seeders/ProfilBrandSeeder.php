@@ -16,8 +16,8 @@ class ProfilBrandSeeder extends Seeder
             'nama_brand' => 'Bale Hong Homestay',
             'no_telp' => '0822893633191',
             'alamat' => 'Bantul',
-            'instagram' => 'instagram.com/balehong',
-            'tiktok' => 'tiktok.com/balehong',
+            'instagram' => 'https://instagram.com/balehong',
+            'tiktok' => 'https://www.tiktok.com/@balehong',
             'visi' => 'Menyediakan penginapan yang aman dan nyaman bagi wisatawan',
             'misi' => 'menyediakan kamar dengan fasilitas yang lengkap',
         ]);

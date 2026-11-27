@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\FasilitasResource;
 use App\Models\Fasilitas;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class FasilitasController extends Controller
@@ -105,46 +106,68 @@ class FasilitasController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Format data tidak valid'], 422);
         }
 
-        $adminId = $request->user()->id;
-        $keepIds = [];
-        $saved = [];
-
+        // Validasi seluruh isi dulu: tidak ada yang ditulis bila ada satu item yang tidak valid.
         foreach ($items as $item) {
-            $name = trim($item['nama_fasilitas'] ?? $item['name'] ?? '');
-            if ($name === '') {
-                continue;
+            if (! is_array($item)) {
+                return response()->json(['status' => 'error', 'message' => 'Format data tidak valid'], 422);
             }
-            $id = $item['id'] ?? null;
+
+            $name = trim((string) ($item['nama_fasilitas'] ?? $item['name'] ?? ''));
             $kategori = $item['kategori'] ?? $item['category'] ?? 'Umum';
 
-            $existing = is_numeric($id) ? Fasilitas::find($id) : null;
-
-            if ($existing) {
-                $existing->update([
-                    'nama_fasilitas' => $name,
-                    'slug' => Str::slug($name),
-                    'kategori' => $kategori,
-                    'id_admin' => $adminId,
-                ]);
-                $keepIds[] = $existing->id;
-                $saved[] = $existing;
-            } else {
-                $created = Fasilitas::create([
-                    'nama_fasilitas' => $name,
-                    'slug' => Str::slug($name),
-                    'kategori' => $kategori,
-                    'id_admin' => $adminId,
-                ]);
-                $keepIds[] = $created->id;
-                $saved[] = $created;
+            if (mb_strlen($name) > 255) {
+                return response()->json(['status' => 'error', 'message' => 'Nama fasilitas maksimal 255 karakter'], 422);
+            }
+            if (! in_array($kategori, ['Umum', 'Kamar'], true)) {
+                return response()->json(['status' => 'error', 'message' => 'Kategori fasilitas tidak valid'], 422);
             }
         }
 
-        if (! empty($keepIds)) {
-            Fasilitas::where('kategori', 'Umum')
-                ->whereNotIn('id', $keepIds)
-                ->delete();
-        }
+        $adminId = $request->user()->id;
+
+        $saved = DB::transaction(function () use ($items, $adminId) {
+            $keepIds = [];
+            $saved = [];
+
+            foreach ($items as $item) {
+                $name = trim((string) ($item['nama_fasilitas'] ?? $item['name'] ?? ''));
+                if ($name === '') {
+                    continue;
+                }
+                $id = $item['id'] ?? null;
+                $kategori = $item['kategori'] ?? $item['category'] ?? 'Umum';
+
+                $existing = is_numeric($id) ? Fasilitas::find($id) : null;
+
+                if ($existing) {
+                    $existing->update([
+                        'nama_fasilitas' => $name,
+                        'slug' => Str::slug($name),
+                        'kategori' => $kategori,
+                        'id_admin' => $adminId,
+                    ]);
+                    $keepIds[] = $existing->id;
+                    $saved[] = $existing;
+                } else {
+                    $created = Fasilitas::create([
+                        'nama_fasilitas' => $name,
+                        'slug' => Str::slug($name),
+                        'kategori' => $kategori,
+                        'id_admin' => $adminId,
+                    ]);
+                    $keepIds[] = $created->id;
+                    $saved[] = $created;
+                }
+            }
+
+            if (! empty($keepIds)) {
+                Fasilitas::where('kategori', 'Umum')
+                    ->whereNotIn('id', $keepIds)
+                    ->delete();
+            }
+
+            return $saved;
+        });
 
         return response()->json([
             'status' => 'success',

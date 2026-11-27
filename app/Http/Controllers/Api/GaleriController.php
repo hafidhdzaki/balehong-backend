@@ -7,9 +7,13 @@ use App\Http\Resources\GaleriResource;
 use App\Models\Galeri;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class GaleriController extends Controller
 {
+    /** Kategori yang dipakai frontend (lib/api/gallery.ts: GALLERY_API_VALUE). */
+    private const KATEGORI = ['Kamar', 'Fasilitas', 'Suasana', 'Pengunjung'];
+
     public function index(Request $request)
     {
         $query = Galeri::latest();
@@ -58,7 +62,7 @@ class GaleriController extends Controller
 
         $validated = $request->validate([
             'foto' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
-            'kategori' => 'required|string|max:255',
+            'kategori' => ['required', 'string', Rule::in(self::KATEGORI)],
         ]);
 
         $adminId = $request->user()->id;
@@ -81,7 +85,14 @@ class GaleriController extends Controller
 
         $validated['id_admin'] = $adminId;
 
-        $galeri = Galeri::create($validated);
+        try {
+            $galeri = Galeri::create($validated);
+        } catch (\Throwable $e) {
+            if (! empty($validated['foto'])) {
+                Storage::disk('public')->delete($validated['foto']);
+            }
+            throw $e;
+        }
 
         return response()->json([
             'status' => 'success',
@@ -105,7 +116,7 @@ class GaleriController extends Controller
 
         $validated = $request->validate([
             'foto' => 'sometimes|image|mimes:jpeg,png,jpg,webp|max:10240',
-            'kategori' => 'sometimes|required|string|max:255',
+            'kategori' => ['sometimes', 'required', 'string', Rule::in(self::KATEGORI)],
         ]);
 
         if ($request->hasFile('foto')) {
@@ -119,10 +130,6 @@ class GaleriController extends Controller
                 ], 422);
             }
 
-            if ($galeri->foto) {
-                Storage::disk('public')->delete($galeri->foto);
-            }
-
             $validated['foto'] = $file->store('galeri', 'public');
             $validated['width'] = $size[0];
             $validated['height'] = $size[1];
@@ -130,7 +137,21 @@ class GaleriController extends Controller
 
         $validated['id_admin'] = $request->user()->id;
 
-        $galeri->update($validated);
+        $oldFoto = $galeri->foto;
+
+        try {
+            $galeri->update($validated);
+        } catch (\Throwable $e) {
+            if ($request->hasFile('foto') && ! empty($validated['foto'])) {
+                Storage::disk('public')->delete($validated['foto']);
+            }
+            throw $e;
+        }
+
+        // File lama baru dihapus setelah baris berhasil diperbarui.
+        if ($request->hasFile('foto') && $oldFoto) {
+            Storage::disk('public')->delete($oldFoto);
+        }
 
         return response()->json([
             'status' => 'success',
