@@ -137,7 +137,9 @@ class FasilitasController extends Controller
                 $id = $item['id'] ?? null;
                 $kategori = $item['kategori'] ?? $item['category'] ?? 'Umum';
 
-                $existing = is_numeric($id) ? Fasilitas::find($id) : null;
+                $existing = is_numeric($id)
+                    ? Fasilitas::where('kategori', $kategori)->find($id)
+                    : null;
 
                 if ($existing) {
                     $existing->update([
@@ -160,11 +162,9 @@ class FasilitasController extends Controller
                 }
             }
 
-            if (! empty($keepIds)) {
-                Fasilitas::where('kategori', 'Umum')
-                    ->whereNotIn('id', $keepIds)
-                    ->delete();
-            }
+            Fasilitas::where('kategori', 'Umum')
+                ->when($keepIds !== [], fn ($q) => $q->whereNotIn('id', $keepIds))
+                ->delete();
 
             return $saved;
         });

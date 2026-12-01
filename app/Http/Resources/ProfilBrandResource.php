@@ -2,8 +2,10 @@
 
 namespace App\Http\Resources;
 
+use App\Models\ProfilBrand;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class ProfilBrandResource extends JsonResource
 {
@@ -23,14 +25,23 @@ class ProfilBrandResource extends JsonResource
         $cleanPhone = preg_replace('/[^0-9]/', '', (string) $this->no_telp);
         $waUrl = $cleanPhone ? 'https://wa.me/'.$cleanPhone : null;
 
+        $heroImage = $this->hero_image ?: ProfilBrand::DEFAULT_HERO_IMAGE;
+        $ceritaImage = $this->cerita_image ?: ProfilBrand::DEFAULT_CERITA_IMAGE;
+        $heroImageUrl = Storage::disk('public')->url($heroImage);
+        $ceritaImageUrl = Storage::disk('public')->url($ceritaImage);
+
         return [
             'id' => $this->id,
             'nama_brand' => $this->nama_brand,
             'name' => $this->nama_brand,
             'hero_title' => $this->hero_title,
             'hero_description' => $this->hero_description,
+            'hero_image' => $heroImage,
+            'hero_image_url' => $heroImageUrl,
             'cerita_title' => $this->cerita_title,
             'cerita_description' => $this->cerita_description,
+            'cerita_image' => $ceritaImage,
+            'cerita_image_url' => $ceritaImageUrl,
             'visi' => $this->visi,
             'misi' => $this->misi,
             'no_telp' => $this->no_telp,
@@ -57,12 +68,14 @@ class ProfilBrandResource extends JsonResource
                     'name' => 'Home',
                     'title' => $this->hero_title ?? '',
                     'description' => $this->hero_description ?? '',
+                    'image' => $heroImageUrl,
                 ],
                 [
                     'id' => 'about',
                     'name' => 'About Bale Hong',
                     'title' => $this->cerita_title ?? '',
                     'description' => $this->cerita_description ?? '',
+                    'image' => $ceritaImageUrl,
                 ],
                 [
                     'id' => 'vision',

@@ -264,4 +264,18 @@ class KamarIntegrityTest extends TestCase
             'link_traveloka' => 'https://www.traveloka.com/id-id/hotel/x',
         ]), self::JSON)->assertCreated();
     }
+
+    public function test_update_syncs_fasilitas_labels_even_without_fasilitas_ids(): void
+    {
+        $kamar = $this->createKamarWithImages(1);
+
+        $this->putJson("/api/admin/kamar/{$kamar->id}", [
+            'fasilitas_labels' => ['Smart Lock', 'Water Heater'],
+        ])->assertOk()->assertJsonCount(2, 'data.fasilitas');
+
+        $this->assertSame(
+            ['Smart Lock', 'Water Heater'],
+            $kamar->fresh('fasilitas')->fasilitas->pluck('nama_fasilitas')->all()
+        );
+    }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\KamarResource;
 use App\Models\Fasilitas;
 use App\Models\Kamar;
+use App\Support\ImageStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -177,7 +178,7 @@ class KamarController extends Controller
 
         unset($validated['gambar'], $validated['cover_index']);
 
-        $hasFasilitas = $request->has('fasilitas_ids');
+        $hasFasilitas = $request->has('fasilitas_ids') || $request->has('fasilitas_labels');
         $fasilitasIds = is_array($validated['fasilitas_ids'] ?? null) ? $validated['fasilitas_ids'] : [];
         $fasilitasLabels = $validated['fasilitas_labels'] ?? [];
         unset($validated['fasilitas_ids'], $validated['fasilitas_labels']);
@@ -541,8 +542,9 @@ class KamarController extends Controller
         $stored = [];
 
         foreach ($files as $index => $file) {
+            $result = ImageStorage::storePublic($file, 'kamar');
             $stored[] = [
-                'path' => $file->store('kamar', 'public'),
+                'path' => $result['path'],
                 'urutan' => $startUrutan + $index,
             ];
         }

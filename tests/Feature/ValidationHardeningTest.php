@@ -138,4 +138,24 @@ class ValidationHardeningTest extends TestCase
 
         $this->assertSame(['Pantai'], TempatTerdekat::pluck('nama_tempat')->all());
     }
+
+    public function test_bulk_sync_with_empty_list_deletes_existing_umum_facilities_and_nearby_places(): void
+    {
+        $admin = $this->actAsAdmin();
+        Fasilitas::factory()->create(['nama_fasilitas' => 'Parkir', 'kategori' => 'Umum']);
+        Fasilitas::factory()->create(['nama_fasilitas' => 'AC', 'kategori' => 'Kamar']);
+        TempatTerdekat::create(['nama_tempat' => 'Stasiun', 'jarak' => '3 km', 'id_admin' => $admin->id]);
+
+        $this->putJson('/api/admin/fasilitas/bulk', ['facilities' => []])
+            ->assertOk()
+            ->assertJsonCount(0, 'data');
+
+        $this->assertSame(['AC'], Fasilitas::pluck('nama_fasilitas')->all());
+
+        $this->putJson('/api/admin/tempat-terdekat/bulk', ['places' => []])
+            ->assertOk()
+            ->assertJsonCount(0, 'data');
+
+        $this->assertSame(0, TempatTerdekat::count());
+    }
 }

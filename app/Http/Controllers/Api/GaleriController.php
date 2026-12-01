@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\GaleriResource;
 use App\Models\Galeri;
+use App\Support\ImageStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -78,9 +79,10 @@ class GaleriController extends Controller
                 ], 422);
             }
 
-            $validated['foto'] = $file->store('galeri', 'public');
-            $validated['width'] = $size[0];
-            $validated['height'] = $size[1];
+            $stored = ImageStorage::storePublic($file, 'galeri');
+            $validated['foto'] = $stored['path'];
+            $validated['width'] = $stored['width'];
+            $validated['height'] = $stored['height'];
         }
 
         $validated['id_admin'] = $adminId;
@@ -130,9 +132,10 @@ class GaleriController extends Controller
                 ], 422);
             }
 
-            $validated['foto'] = $file->store('galeri', 'public');
-            $validated['width'] = $size[0];
-            $validated['height'] = $size[1];
+            $stored = ImageStorage::storePublic($file, 'galeri');
+            $validated['foto'] = $stored['path'];
+            $validated['width'] = $stored['width'];
+            $validated['height'] = $stored['height'];
         }
 
         $validated['id_admin'] = $request->user()->id;

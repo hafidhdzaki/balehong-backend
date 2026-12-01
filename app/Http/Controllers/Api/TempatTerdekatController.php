@@ -164,9 +164,9 @@ class TempatTerdekatController extends Controller
                 }
             }
 
-            if (! empty($keepIds)) {
-                TempatTerdekat::whereNotIn('id', $keepIds)->delete();
-            }
+            TempatTerdekat::query()
+                ->when($keepIds !== [], fn ($q) => $q->whereNotIn('id', $keepIds))
+                ->delete();
 
             return $saved;
         });

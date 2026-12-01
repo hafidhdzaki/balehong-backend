@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Database\Factories\ReviewFactory;
+use Database\Factories\UlasanFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Ulasan extends Model
 {
-    /** @use HasFactory<ReviewFactory> */
+    /** @use HasFactory<UlasanFactory> */
     use HasFactory;
 
     use SoftDeletes;
